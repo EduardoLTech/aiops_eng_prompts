@@ -1,0 +1,2 @@
+contexto lab-sem-resposta · cluster https://10.255.255.1:6443 · somente leitura
+abra http://127.0.0.1:63427/?chave=<chave-da-sessao>

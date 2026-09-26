@@ -1,0 +1,90 @@
+{
+  "inicio_utc": "2026-09-26T22:07:41",
+  "retrato": {
+    "cenarios_imagem_inexistente": true,
+    "cenarios_oomkilled": true,
+    "cenarios_nao_agendavel": true,
+    "cenarios_estados_de_endpoint": true,
+    "fake_shop_pronto_sem_verificacao": true
+  },
+  "atualizacao": {
+    "linhas_visiveis_com_busca": 59,
+    "busca_mantida_apos_atualizar": true,
+    "retrato_antes": "Retrato de 22:07:49 UTC.",
+    "retrato_depois": "Retrato de 22:07:59 UTC.",
+    "segundos_ate_a_mudanca_aparecer": 9.6,
+    "limite_P15_s": 15
+  },
+  "namespace_grande": {
+    "segundos_ate_a_tela_completa": 0.54,
+    "limite_P14_s": 5,
+    "ms_da_busca_por_tecla": 2.1,
+    "limite_P14_ms": 1000,
+    "aviso_de_eventos_fora": true
+  },
+  "cluster_desligado": {
+    "segundos_da_tentativa_ate_o_aviso": 2.1,
+    "limite_P17_s": 10,
+    "retrato_anterior_marcado_com_idade": true,
+    "segundos_do_docker_start_ate_o_aviso_sair_sozinho": 9.1
+  },
+  "endereco_sem_resposta": {
+    "segundos_ate_a_tela_com_aviso": 3.5,
+    "limite_P17_s": 10,
+    "aviso": true
+  },
+  "contexto_restrito": {
+    "namespaces_indisponiveis": true,
+    "deployments_negados": true,
+    "endpoint_desconhecido": true,
+    "pods_lidos": true,
+    "namespace_digitado_aceito": true,
+    "nome_invalido_recusado": true
+  },
+  "troca_de_contexto_por_fora": {
+    "cabecalho_continua_no_contexto_da_subida": true,
+    "deployments_continuam_lidos": true
+  },
+  "nao_sobe": {
+    "sem-contexto": 2,
+    "sem-usuario": 2,
+    "arquivo-ausente": 2,
+    "porta-ocupada": 2
+  },
+  "seguranca": {
+    "cabecalhos_em_toda_resposta": true,
+    "outra_maquina": "recusada pelo IP de rede da máquina",
+    "escuta_com_ambiente_de_depuracao": [
+      "127.0.0.1:57440"
+    ],
+    "recusas": 13
+  },
+  "credencial_vencida": {
+    "aviso": true,
+    "pede_renovar_e_reiniciar": true,
+    "nenhum_painel_vazio": true
+  },
+  "auditoria": {
+    "eventos": 410,
+    "fora_da_lista": 0,
+    "segredos_ou_configmaps": 0
+  },
+  "kubeconfig_inalterado": true,
+  "credencial_nas_saidas": {
+    "ocorrencias": [],
+    "chave_de_acesso_por_instancia": {
+      "app": 1,
+      "credencial-vencida": 1,
+      "sem-resposta": 1,
+      "restrito": 1,
+      "dois-contextos": 1,
+      "depuracao-no-ambiente": 1
+    }
+  },
+  "notas": [
+    "[22:07:40Z] kubeconfigs gerados (token de 24 h e token de 10 min)",
+    "[22:08:11Z] nó do kind parado",
+    "[22:08:15Z] nó do kind religado; a tela segue se atualizando sozinha a cada 10 s",
+    "[22:08:56Z] esperando 599 s o token de 10 min vencer"
+  ]
+}

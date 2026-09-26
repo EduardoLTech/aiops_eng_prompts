@@ -1,0 +1,9 @@
+# Politica de auditoria do apiserver do laboratorio (ADR 007).
+# Nivel Metadata para tudo: registra quem (usuario, agente), o que (verbo, recurso,
+# namespace, subrecurso) e quando, sem corpo de requisicao nem de resposta, entao o
+# registro nao guarda Secret nem objeto.
+apiVersion: audit.k8s.io/v1
+kind: Policy
+omitStages: ["RequestReceived"]
+rules:
+  - level: Metadata

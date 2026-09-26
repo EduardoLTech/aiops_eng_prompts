@@ -1,0 +1,22 @@
+{
+  "sem-contexto": {
+    "codigo": 2,
+    "stderr": "não subiu: kubeconfig sem contexto corrente: defina o contexto corrente",
+    "stdout": ""
+  },
+  "sem-usuario": {
+    "codigo": 2,
+    "stderr": "não subiu: o contexto 'lab-app' aponta para um usuário que não existe no kubeconfig",
+    "stdout": ""
+  },
+  "arquivo-ausente": {
+    "codigo": 2,
+    "stderr": "não subiu: kubeconfig não encontrado: defina KUBECONFIG ou crie o arquivo padrão do usuário",
+    "stdout": ""
+  },
+  "porta-ocupada": {
+    "codigo": 2,
+    "stderr": "não subiu: a porta <porta> está ocupada",
+    "stdout": ""
+  }
+}

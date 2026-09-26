@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrato — {{ retrato.namespace|visivel }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='tela.css') }}">
+  <script src="{{ url_for('static', filename='tela.js') }}" defer></script>
+</head>
+<body data-namespace="{{ retrato.namespace|visivel }}">
+  <header class="cabecalho">
+    <div class="destino">
+      <span class="rotulo">contexto</span> <strong>{{ contexto.nome|visivel }}</strong>
+      <span class="rotulo">cluster</span> <strong>{{ contexto.servidor|visivel }}</strong>
+      <span class="rotulo">namespace</span> <strong>{{ retrato.namespace|visivel }}</strong>
+      <span class="selo">somente leitura</span>
+    </div>
+    {% if not contexto.verifica_certificado %}
+    <p class="alerta">A identidade do cluster não está sendo verificada: o contexto desliga a verificação do certificado.</p>
+    {% endif %}
+    <form class="controles" method="get" action="{{ url_for('pagina') }}">
+      {% if retrato.namespaces.lido %}
+      <label>namespace
+        <select name="ns" id="seletor-de-namespace">
+          {% for nome in retrato.namespaces.itens %}
+          <option value="{{ nome|visivel }}"{% if nome == retrato.namespace %} selected{% endif %}>{{ nome|visivel }}</option>
+          {% endfor %}
+          {% if retrato.namespace not in retrato.namespaces.itens %}
+          <option value="{{ retrato.namespace|visivel }}" selected>{{ retrato.namespace|visivel }}</option>
+          {% endif %}
+        </select>
+      </label>
+      {% else %}
+      <label>namespace
+        <input type="text" name="ns" value="{{ retrato.namespace|visivel }}" maxlength="63" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit" id="abrir-namespace">abrir</button>
+      <span class="aviso-namespaces">A lista de namespaces não está disponível para esta credencial{% if retrato.namespaces.aviso %} ({{ retrato.namespaces.aviso|visivel }}){% endif %}: digite o nome.</span>
+      {% endif %}
+      <label>buscar por nome
+        <input type="search" name="busca" id="busca" value="{{ busca|visivel }}" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="button" id="atualizar-agora">atualizar agora</button>
+    </form>
+  </header>
+  {% include "painel.html" %}
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Laboratorio do dashboard: sobe no kind os manifests que a skill de manifests gerou na
+# execucao 01 deste ticket (execucoes/01-escrita-kube-news-stg), sem editar nenhum deles.
+# Desvios, todos por cima:
+#   1. imagem: registry.metacortex.io so resolve dentro do parque; aponta para a de origem,
+#      com a mesma tag e o mesmo digest;
+#   2. o Namespace entra junto (no parque, a plataforma cria);
+#   3. o Secret que o relatorio manda criar a mao vem de um generator com senha de
+#      laboratorio.
+# Uso: kubectl kustomize --load-restrictor LoadRestrictionsNone . | kubectl apply -f -
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - ../../../execucoes/01-escrita-kube-news-stg/manifests/kube-news-db.yaml
+  - ../../../execucoes/01-escrita-kube-news-stg/manifests/kube-news.yaml
+images:
+  - name: registry.metacortex.io/helio/kube-news
+    newName: docker.io/fabricioveronez/kube-news
+  - name: registry.metacortex.io/helio/postgres
+    newName: docker.io/library/postgres
+secretGenerator:
+  - name: helio-kube-news-db
+    namespace: helio-stg
+    literals:
+      - username=kubedevnews
+      - password=senha-de-laboratorio
+generatorOptions:
+  disableNameSuffixHash: true

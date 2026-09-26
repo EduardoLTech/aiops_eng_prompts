@@ -1,0 +1,5 @@
+# Desvio de laboratorio do ADR 008: o enunciado descreve o fake-shop sem endpoint de
+# saude, pronto "assim que o processo sobe". A skill declarou readiness em /shop; aqui ela
+# sai, para o dashboard mostrar "pronto sem verificacao" (PRD-0001 P13).
+- op: remove
+  path: /spec/template/spec/containers/0/readinessProbe

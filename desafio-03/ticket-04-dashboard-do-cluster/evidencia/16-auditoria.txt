@@ -1,0 +1,36 @@
+conta · verbo · recurso · subrecurso · namespace · agente · código · quantidade
+dashboard-app · list · deployments ·  · carga-lab · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · deployments ·  · cenarios-lab · dashboard-cluster/0.1.0 · 200 · 3
+dashboard-app · list · deployments ·  · helio-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · deployments ·  · orion-stg · dashboard-cluster/0.1.0 · 200 · 72
+dashboard-app · list · endpointslices ·  · carga-lab · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · endpointslices ·  · cenarios-lab · dashboard-cluster/0.1.0 · 200 · 3
+dashboard-app · list · endpointslices ·  · helio-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · endpointslices ·  · orion-stg · dashboard-cluster/0.1.0 · 200 · 72
+dashboard-app · list · events ·  · carga-lab · dashboard-cluster/0.1.0 · 200 · 3
+dashboard-app · list · events ·  · cenarios-lab · dashboard-cluster/0.1.0 · 200 · 3
+dashboard-app · list · events ·  · helio-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · events ·  · orion-stg · dashboard-cluster/0.1.0 · 200 · 72
+dashboard-app · list · namespaces ·  ·  · dashboard-cluster/0.1.0 · 200 · 11
+dashboard-app · list · pods ·  · carga-lab · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · pods ·  · cenarios-lab · dashboard-cluster/0.1.0 · 200 · 3
+dashboard-app · list · pods ·  · helio-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · pods ·  · orion-stg · dashboard-cluster/0.1.0 · 200 · 72
+dashboard-app · list · services ·  · carga-lab · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · services ·  · cenarios-lab · dashboard-cluster/0.1.0 · 200 · 3
+dashboard-app · list · services ·  · helio-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-app · list · services ·  · orion-stg · dashboard-cluster/0.1.0 · 200 · 72
+dashboard-restrito · list · deployments ·  · helio-stg · dashboard-cluster/0.1.0 · 403 · 1
+dashboard-restrito · list · deployments ·  · orion-stg · dashboard-cluster/0.1.0 · 403 · 1
+dashboard-restrito · list · endpointslices ·  · helio-stg · dashboard-cluster/0.1.0 · 403 · 1
+dashboard-restrito · list · endpointslices ·  · orion-stg · dashboard-cluster/0.1.0 · 403 · 1
+dashboard-restrito · list · events ·  · helio-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-restrito · list · events ·  · orion-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-restrito · list · namespaces ·  ·  · dashboard-cluster/0.1.0 · 403 · 2
+dashboard-restrito · list · pods ·  · helio-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-restrito · list · pods ·  · orion-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-restrito · list · services ·  · helio-stg · dashboard-cluster/0.1.0 · 200 · 1
+dashboard-restrito · list · services ·  · orion-stg · dashboard-cluster/0.1.0 · 200 · 1
+
+eventos da aplicação na sessão: 410
+fora da lista: 0

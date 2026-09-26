@@ -1,0 +1,2 @@
+contexto lab-restrito · cluster https://127.0.0.1:53479 · somente leitura
+abra http://127.0.0.1:61961/?chave=<chave-da-sessao>

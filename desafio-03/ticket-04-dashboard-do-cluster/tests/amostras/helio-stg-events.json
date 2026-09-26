@@ -1,0 +1,715 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:19Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "data-kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1048",
+                "uid": "26250152-e5c5-4787-85b8-ef64ee4385d9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:19Z",
+            "message": "waiting for first consumer to be created before binding",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:19Z",
+                "name": "data-kube-news-db-0.18d8f9274cb4be45",
+                "namespace": "helio-stg",
+                "resourceVersion": "1052",
+                "uid": "c3225170-bc46-42b6-b236-ea02aade2795"
+            },
+            "reason": "WaitForFirstConsumer",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:19Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "data-kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1060",
+                "uid": "26250152-e5c5-4787-85b8-ef64ee4385d9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:21Z",
+            "message": "Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:19Z",
+                "name": "data-kube-news-db-0.18d8f92757d0182e",
+                "namespace": "helio-stg",
+                "resourceVersion": "1075",
+                "uid": "27798fc8-0154-47f2-9b55-c3409cf051ed"
+            },
+            "reason": "ExternalProvisioning",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:19Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "data-kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1060",
+                "uid": "26250152-e5c5-4787-85b8-ef64ee4385d9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:19Z",
+            "message": "External provisioner is provisioning volume for claim \"helio-stg/data-kube-news-db-0\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:19Z",
+                "name": "data-kube-news-db-0.18d8f9275ccae74c",
+                "namespace": "helio-stg",
+                "resourceVersion": "1066",
+                "uid": "bc7e1df2-99ee-4e2f-9059-680e62256e22"
+            },
+            "reason": "Provisioning",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-7dc846544d-v65h8_d7be8091-9c33-477f-983a-716bb18e980b",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-7dc846544d-v65h8_d7be8091-9c33-477f-983a-716bb18e980b"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "data-kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1060",
+                "uid": "26250152-e5c5-4787-85b8-ef64ee4385d9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:23Z",
+            "message": "Successfully provisioned volume pvc-26250152-e5c5-4787-85b8-ef64ee4385d9",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:23Z",
+                "name": "data-kube-news-db-0.18d8f92859ba4cc2",
+                "namespace": "helio-stg",
+                "resourceVersion": "1085",
+                "uid": "56be0450-27e2-4245-896e-373af5c27c4e"
+            },
+            "reason": "ProvisioningSucceeded",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-7dc846544d-v65h8_d7be8091-9c33-477f-983a-716bb18e980b",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-7dc846544d-v65h8_d7be8091-9c33-477f-983a-716bb18e980b"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:19Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "kube-news-5bd867866d-sl44x",
+                "namespace": "helio-stg",
+                "resourceVersion": "1043",
+                "uid": "dabd6975-8020-4bb5-927f-18d25ef0d54a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:19Z",
+            "message": "Successfully assigned helio-stg/kube-news-5bd867866d-sl44x to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:19Z",
+                "name": "kube-news-5bd867866d-sl44x.18d8f9274cb7cd87",
+                "namespace": "helio-stg",
+                "resourceVersion": "1050",
+                "uid": "26d30bc5-2c05-4c9d-8fda-c22e45f369dd"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:20Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "kube-news-5bd867866d-sl44x",
+                "namespace": "helio-stg",
+                "resourceVersion": "1049",
+                "uid": "dabd6975-8020-4bb5-927f-18d25ef0d54a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:20Z",
+            "message": "Pulling image \"docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:20Z",
+                "name": "kube-news-5bd867866d-sl44x.18d8f92796f1813d",
+                "namespace": "helio-stg",
+                "resourceVersion": "1070",
+                "uid": "c9d2a68a-5206-4fda-83fb-d941bffc1c77"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "kube-news-5bd867866d-sl44x",
+                "namespace": "helio-stg",
+                "resourceVersion": "1049",
+                "uid": "dabd6975-8020-4bb5-927f-18d25ef0d54a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:35Z",
+            "message": "Successfully pulled image \"docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5\" in 14.819s (14.819s including waiting). Image size: 64599163 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:35Z",
+                "name": "kube-news-5bd867866d-sl44x.18d8f92b09dbc478",
+                "namespace": "helio-stg",
+                "resourceVersion": "1107",
+                "uid": "8f29c48e-6dd1-4aa1-bdd4-2888e52b0eef"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "kube-news-5bd867866d-sl44x",
+                "namespace": "helio-stg",
+                "resourceVersion": "1049",
+                "uid": "dabd6975-8020-4bb5-927f-18d25ef0d54a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:30Z",
+            "message": "Created container: web",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:35Z",
+                "name": "kube-news-5bd867866d-sl44x.18d8f92b0ce0b19b",
+                "namespace": "helio-stg",
+                "resourceVersion": "1248",
+                "uid": "3ba8b80d-00e4-4a87-8905-e8f453981b09"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "kube-news-5bd867866d-sl44x",
+                "namespace": "helio-stg",
+                "resourceVersion": "1049",
+                "uid": "dabd6975-8020-4bb5-927f-18d25ef0d54a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:30Z",
+            "message": "Started container web",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:35Z",
+                "name": "kube-news-5bd867866d-sl44x.18d8f92b1bbe2a5e",
+                "namespace": "helio-stg",
+                "resourceVersion": "1250",
+                "uid": "4256d4c8-4aba-4743-8d42-07fbbd154df5"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 8,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "kube-news-5bd867866d-sl44x",
+                "namespace": "helio-stg",
+                "resourceVersion": "1049",
+                "uid": "dabd6975-8020-4bb5-927f-18d25ef0d54a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:32Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.12:8080/ready\": dial tcp 10.244.0.12:8080: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:35Z",
+                "name": "kube-news-5bd867866d-sl44x.18d8f92b2910f851",
+                "namespace": "helio-stg",
+                "resourceVersion": "1255",
+                "uid": "d821fdac-31f6-4e41-85b7-22668655f34d"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:37Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "kube-news-5bd867866d-sl44x",
+                "namespace": "helio-stg",
+                "resourceVersion": "1049",
+                "uid": "dabd6975-8020-4bb5-927f-18d25ef0d54a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:30Z",
+            "message": "Container image \"docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:37Z",
+                "name": "kube-news-5bd867866d-sl44x.18d8f92ba18c7b6f",
+                "namespace": "helio-stg",
+                "resourceVersion": "1247",
+                "uid": "92e95b14-48b4-495d-845d-866253c31764"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:41Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "kube-news-5bd867866d-sl44x",
+                "namespace": "helio-stg",
+                "resourceVersion": "1049",
+                "uid": "dabd6975-8020-4bb5-927f-18d25ef0d54a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:19Z",
+            "message": "Back-off restarting failed container web in pod kube-news-5bd867866d-sl44x_helio-stg(dabd6975-8020-4bb5-927f-18d25ef0d54a)",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:41Z",
+                "name": "kube-news-5bd867866d-sl44x.18d8f92c946236ef",
+                "namespace": "helio-stg",
+                "resourceVersion": "1231",
+                "uid": "2417a2d2-f389-4835-a967-5f9273b9a39c"
+            },
+            "reason": "BackOff",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:19Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "kube-news-5bd867866d",
+                "namespace": "helio-stg",
+                "resourceVersion": "1041",
+                "uid": "98eca7e4-cb91-4c91-a45a-14b80bafdfcf"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:19Z",
+            "message": "Created pod: kube-news-5bd867866d-sl44x",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:19Z",
+                "name": "kube-news-5bd867866d.18d8f92748d453f3",
+                "namespace": "helio-stg",
+                "resourceVersion": "1046",
+                "uid": "85e6ccae-28a1-4055-a275-445efd9ff74a"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:24Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1053",
+                "uid": "8da38214-5eb5-40b1-963d-53f5f66866d0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:24Z",
+            "message": "Successfully assigned helio-stg/kube-news-db-0 to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:24Z",
+                "name": "kube-news-db-0.18d8f9288193fe94",
+                "namespace": "helio-stg",
+                "resourceVersion": "1091",
+                "uid": "39be56de-b12d-4bf6-8bdb-931481577e69"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:25Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1090",
+                "uid": "8da38214-5eb5-40b1-963d-53f5f66866d0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:25Z",
+            "message": "Pulling image \"docker.io/library/postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:25Z",
+                "name": "kube-news-db-0.18d8f928b32bd50c",
+                "namespace": "helio-stg",
+                "resourceVersion": "1093",
+                "uid": "f431ce70-ee2d-4b75-bf90-19e052d89997"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1090",
+                "uid": "8da38214-5eb5-40b1-963d-53f5f66866d0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:00Z",
+            "message": "Successfully pulled image \"docker.io/library/postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24\" in 25.506s (35.558s including waiting). Image size: 117212703 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:00Z",
+                "name": "kube-news-db-0.18d8f930fa34ef83",
+                "namespace": "helio-stg",
+                "resourceVersion": "1178",
+                "uid": "28b8b6ab-f35b-4d05-9d87-24c3c74618ce"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1090",
+                "uid": "8da38214-5eb5-40b1-963d-53f5f66866d0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:00Z",
+            "message": "Created container: postgres",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:00Z",
+                "name": "kube-news-db-0.18d8f930ff156d49",
+                "namespace": "helio-stg",
+                "resourceVersion": "1179",
+                "uid": "e05f25ce-030f-4ba3-9e35-1670dfc8e6c6"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:01Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1090",
+                "uid": "8da38214-5eb5-40b1-963d-53f5f66866d0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:01Z",
+            "message": "Started container postgres",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:01Z",
+                "name": "kube-news-db-0.18d8f9311e6fe2a4",
+                "namespace": "helio-stg",
+                "resourceVersion": "1182",
+                "uid": "bbd1efac-d066-4bb4-a289-63f04263140a"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:03Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "kube-news-db-0",
+                "namespace": "helio-stg",
+                "resourceVersion": "1090",
+                "uid": "8da38214-5eb5-40b1-963d-53f5f66866d0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:04Z",
+            "message": "Readiness probe failed: 127.0.0.1:5432 - no response\n",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:03Z",
+                "name": "kube-news-db-0.18d8f93198bcdfa3",
+                "namespace": "helio-stg",
+                "resourceVersion": "1198",
+                "uid": "23a2e674-42c3-4147-9c84-8b8bb092eb54"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:19Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "kube-news-db",
+                "namespace": "helio-stg",
+                "resourceVersion": "1040",
+                "uid": "b9eced49-1e60-4d4b-bd0f-e30df27cc36c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:19Z",
+            "message": "create Claim data-kube-news-db-0 Pod kube-news-db-0 in StatefulSet kube-news-db success",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:19Z",
+                "name": "kube-news-db.18d8f9274cba3906",
+                "namespace": "helio-stg",
+                "resourceVersion": "1051",
+                "uid": "bab02845-4af4-45b6-90b6-648d12a31d6a"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:19Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "kube-news-db",
+                "namespace": "helio-stg",
+                "resourceVersion": "1040",
+                "uid": "b9eced49-1e60-4d4b-bd0f-e30df27cc36c"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:19Z",
+            "message": "create Pod kube-news-db-0 in StatefulSet kube-news-db successful",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:19Z",
+                "name": "kube-news-db.18d8f92751c9b876",
+                "namespace": "helio-stg",
+                "resourceVersion": "1056",
+                "uid": "0ba26510-e9de-4eac-9b5e-1e087f831b25"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:33:18Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "kube-news",
+                "namespace": "helio-stg",
+                "resourceVersion": "1039",
+                "uid": "406b16d1-04b7-4d77-81f5-118c1628ae0a"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:33:18Z",
+            "message": "Scaled up replica set kube-news-5bd867866d from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:33:18Z",
+                "name": "kube-news.18d8f92746b0409c",
+                "namespace": "helio-stg",
+                "resourceVersion": "1044",
+                "uid": "6ceeb0b9-be2e-4931-9189-d454e0f80a46"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

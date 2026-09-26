@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dashboard-cluster"
+version = "0.1.0"
+description = "Retrato de um namespace do cluster do contexto corrente, só leitura, na máquina de quem opera"
+requires-python = ">=3.11"
+dependencies = [
+    "kubernetes>=36,<37",
+    "Flask>=3.1,<4",
+]
+
+[project.optional-dependencies]
+teste = ["pytest>=8"]
+laboratorio = ["playwright>=1.50"]
+
+[project.scripts]
+dashboard-cluster = "dashboard_cluster.__main__:main"
+
+[tool.setuptools]
+packages = ["dashboard_cluster"]
+
+[tool.setuptools.package-data]
+dashboard_cluster = ["templates/*.html", "static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

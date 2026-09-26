@@ -1,0 +1,863 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrato — orion-stg</title>
+  <link rel="stylesheet" href="/static/tela.css">
+  <script src="/static/tela.js" defer=""></script>
+</head>
+<body data-namespace="orion-stg">
+  <header class="cabecalho">
+    <div class="destino">
+      <span class="rotulo">contexto</span> <strong>lab-app</strong>
+      <span class="rotulo">cluster</span> <strong>https://127.0.0.1:53479</strong>
+      <span class="rotulo">namespace</span> <strong>orion-stg</strong>
+      <span class="selo">somente leitura</span>
+    </div>
+    
+    <form class="controles" method="get" action="/">
+      
+      <label>namespace
+        <select name="ns" id="seletor-de-namespace">
+          
+          <option value="carga-lab">carga-lab</option>
+          
+          <option value="cenarios-lab">cenarios-lab</option>
+          
+          <option value="dashboard-lab">dashboard-lab</option>
+          
+          <option value="default">default</option>
+          
+          <option value="helio-stg">helio-stg</option>
+          
+          <option value="kube-node-lease">kube-node-lease</option>
+          
+          <option value="kube-public">kube-public</option>
+          
+          <option value="kube-system">kube-system</option>
+          
+          <option value="local-path-storage">local-path-storage</option>
+          
+          <option value="orion-stg" selected="">orion-stg</option>
+          
+          
+        </select>
+      </label>
+      
+      <label>buscar por nome
+        <input type="search" name="busca" id="busca" value="" autocomplete="off" spellcheck="false" style="">
+      </label>
+      <button type="button" id="atualizar-agora">atualizar agora</button>
+    </form>
+  </header>
+  <main id="painel">
+  
+  <p class="situacao">
+    
+    Retrato de 22:07:45 UTC.
+    
+    
+  </p>
+
+  <section class="bloco" data-painel="pods">
+    <h2>Pods <span class="escondidos"></span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>estado</th><th>prontos</th><th>reinícios</th><th>idade</th><th>detalhe</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>fake-shop-57db54899c-jlm7w</td>
+        <td>Running</td>
+        <td>1/1</td>
+        <td>3</td>
+        <td>1h</td>
+        <td>
+          
+          <div>último término: web: Unknown, código 255</div>
+          <div class="sem-verificacao">web: pronto sem verificação: o processo subiu</div>
+        </td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-bm2df" class="falha">
+        <td>fake-shop-migracao-v1-bm2df</td>
+        <td>Error</td>
+        <td>0/1</td>
+        <td>0</td>
+        <td>1h</td>
+        <td>
+          <div class="motivo">Error (código 1)</div>
+          
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-d4p8t" class="falha">
+        <td>fake-shop-migracao-v1-d4p8t</td>
+        <td>Error</td>
+        <td>0/1</td>
+        <td>0</td>
+        <td>1h</td>
+        <td>
+          <div class="motivo">Error (código 1)</div>
+          
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-h9jcq">
+        <td>fake-shop-migracao-v1-h9jcq</td>
+        <td>Completed</td>
+        <td>0/1</td>
+        <td>0</td>
+        <td>1h</td>
+        <td>
+          
+          
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-ld4tw" class="falha">
+        <td>fake-shop-migracao-v1-ld4tw</td>
+        <td>Error</td>
+        <td>0/1</td>
+        <td>0</td>
+        <td>1h</td>
+        <td>
+          <div class="motivo">Error (código 1)</div>
+          
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-t24pl" class="falha">
+        <td>fake-shop-migracao-v1-t24pl</td>
+        <td>Error</td>
+        <td>0/1</td>
+        <td>0</td>
+        <td>1h</td>
+        <td>
+          <div class="motivo">Error (código 1)</div>
+          
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>fake-shop-postgres-0</td>
+        <td>Running</td>
+        <td>1/1</td>
+        <td>3</td>
+        <td>1h</td>
+        <td>
+          
+          <div>último término: postgres: Unknown, código 255</div>
+          
+        </td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="deployments">
+    <h2>Deployments <span class="escondidos"></span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>prontas/desejadas</th><th>idade</th><th>motivo</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="fake-shop">
+        <td>fake-shop</td>
+        <td>1/1</td>
+        <td>1h</td>
+        <td></td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="services">
+    <h2>Services <span class="escondidos"></span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>tipo</th><th>portas</th><th>endpoint</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="fake-shop">
+        <td>fake-shop</td>
+        <td>ClusterIP</td>
+        <td>80→http/TCP</td>
+        <td>com endpoint (1 pronto)</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres">
+        <td>fake-shop-postgres</td>
+        <td>ClusterIP</td>
+        <td>5432→postgres/TCP</td>
+        <td>com endpoint (1 pronto)</td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="eventos">
+    <h2>Eventos <span class="escondidos"></span></h2>
+    
+    
+    <table>
+      <thead><tr><th>há</th><th>tipo</th><th>motivo</th><th>objeto</th><th>contagem</th><th>mensagem</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Started container postgres</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Started container web</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Container image "docker.io/library/postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Created container: postgres</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Container image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Created container: web</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Started container web</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Created container: web</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Started container postgres</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Container image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Container image "docker.io/library/postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Created container: postgres</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Started container web</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Started container postgres</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Created container: web</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Created container: postgres</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Container image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Container image "docker.io/library/postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Completed</td>
+        <td>Job/fake-shop-migracao-v1</td>
+        <td>1</td>
+        <td>Job completed</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-h9jcq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-migracao-v1-h9jcq</td>
+        <td>1</td>
+        <td>Container image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-h9jcq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-migracao-v1-h9jcq</td>
+        <td>1</td>
+        <td>Created container: migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-h9jcq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-migracao-v1-h9jcq</td>
+        <td>1</td>
+        <td>Started container migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-h9jcq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/fake-shop-migracao-v1-h9jcq</td>
+        <td>1</td>
+        <td>Successfully assigned orion-stg/fake-shop-migracao-v1-h9jcq to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>Job/fake-shop-migracao-v1</td>
+        <td>1</td>
+        <td>Created pod: fake-shop-migracao-v1-h9jcq</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-ld4tw">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-migracao-v1-ld4tw</td>
+        <td>1</td>
+        <td>Container image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-ld4tw">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-migracao-v1-ld4tw</td>
+        <td>1</td>
+        <td>Created container: migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-ld4tw">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-migracao-v1-ld4tw</td>
+        <td>1</td>
+        <td>Started container migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-ld4tw">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/fake-shop-migracao-v1-ld4tw</td>
+        <td>1</td>
+        <td>Successfully assigned orion-stg/fake-shop-migracao-v1-ld4tw to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>Job/fake-shop-migracao-v1</td>
+        <td>1</td>
+        <td>Created pod: fake-shop-migracao-v1-ld4tw</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>3</td>
+        <td>Readiness probe failed: 127.0.0.1:5432 - no response\x0a</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Successfully pulled image "docker.io/library/postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f" in 1m49.2s (2m9.204s including waiting). Image size: 161346986 bytes.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Created container: postgres</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Started container postgres</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-d4p8t">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-migracao-v1-d4p8t</td>
+        <td>1</td>
+        <td>Started container migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-d4p8t">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/fake-shop-migracao-v1-d4p8t</td>
+        <td>1</td>
+        <td>Successfully assigned orion-stg/fake-shop-migracao-v1-d4p8t to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-d4p8t">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-migracao-v1-d4p8t</td>
+        <td>1</td>
+        <td>Container image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-d4p8t">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-migracao-v1-d4p8t</td>
+        <td>1</td>
+        <td>Created container: migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>Job/fake-shop-migracao-v1</td>
+        <td>1</td>
+        <td>Created pod: fake-shop-migracao-v1-d4p8t</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-bm2df">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-migracao-v1-bm2df</td>
+        <td>1</td>
+        <td>Started container migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-bm2df">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/fake-shop-migracao-v1-bm2df</td>
+        <td>1</td>
+        <td>Successfully assigned orion-stg/fake-shop-migracao-v1-bm2df to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-bm2df">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-migracao-v1-bm2df</td>
+        <td>1</td>
+        <td>Container image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-bm2df">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-migracao-v1-bm2df</td>
+        <td>1</td>
+        <td>Created container: migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>Job/fake-shop-migracao-v1</td>
+        <td>1</td>
+        <td>Created pod: fake-shop-migracao-v1-bm2df</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-t24pl">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-migracao-v1-t24pl</td>
+        <td>1</td>
+        <td>Started container migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-t24pl">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-migracao-v1-t24pl</td>
+        <td>1</td>
+        <td>Successfully pulled image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" in 2.474s (44.849s including waiting). Image size: 59675359 bytes.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-t24pl">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-migracao-v1-t24pl</td>
+        <td>1</td>
+        <td>Created container: migracao</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Started container web</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Successfully pulled image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f" in 42.491s (42.491s including waiting). Image size: 59675359 bytes.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Created container: web</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Pulling image "docker.io/library/postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f"</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Successfully assigned orion-stg/fake-shop-postgres-0 to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres-0" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>FailedMount</td>
+        <td>Pod/fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Unable to attach or mount volumes: unmounted volumes=[data run tmp], unattached volumes=[], failed to process volumes=[data]: error processing PVC orion-stg/data-fake-shop-postgres-0: failed to fetch PVC from API server: persistentvolumeclaims "data-fake-shop-postgres-0" is forbidden: User "system:node:metacortex-lab-control-plane" cannot get resource "persistentvolumeclaims" in API group "" in the namespace "orion-stg": no relationship found between node 'metacortex-lab-control-plane' and this object</td>
+      </tr>
+      
+      <tr data-nome="data-fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ProvisioningSucceeded</td>
+        <td>PersistentVolumeClaim/data-fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>Successfully provisioned volume pvc-cbc2b6e2-f2a5-4815-9b51-4babe2517812</td>
+      </tr>
+      
+      <tr data-nome="data-fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ExternalProvisioning</td>
+        <td>PersistentVolumeClaim/data-fake-shop-postgres-0</td>
+        <td>2</td>
+        <td>Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-t24pl">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/fake-shop-migracao-v1-t24pl</td>
+        <td>1</td>
+        <td>Pulling image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f"</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Pulling image "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f"</td>
+      </tr>
+      
+      <tr data-nome="data-fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Provisioning</td>
+        <td>PersistentVolumeClaim/data-fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>External provisioner is provisioning volume for claim "orion-stg/data-fake-shop-postgres-0"</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1-t24pl">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/fake-shop-migracao-v1-t24pl</td>
+        <td>1</td>
+        <td>Successfully assigned orion-stg/fake-shop-migracao-v1-t24pl to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-migracao-v1">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>Job/fake-shop-migracao-v1</td>
+        <td>1</td>
+        <td>Created pod: fake-shop-migracao-v1-t24pl</td>
+      </tr>
+      
+      <tr data-nome="data-fake-shop-postgres-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>WaitForFirstConsumer</td>
+        <td>PersistentVolumeClaim/data-fake-shop-postgres-0</td>
+        <td>1</td>
+        <td>waiting for first consumer to be created before binding</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c-jlm7w">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/fake-shop-57db54899c-jlm7w</td>
+        <td>1</td>
+        <td>Successfully assigned orion-stg/fake-shop-57db54899c-jlm7w to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-57db54899c">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/fake-shop-57db54899c</td>
+        <td>1</td>
+        <td>Created pod: fake-shop-57db54899c-jlm7w</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>StatefulSet/fake-shop-postgres</td>
+        <td>1</td>
+        <td>create Claim data-fake-shop-postgres-0 Pod fake-shop-postgres-0 in StatefulSet fake-shop-postgres success</td>
+      </tr>
+      
+      <tr data-nome="fake-shop-postgres">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>StatefulSet/fake-shop-postgres</td>
+        <td>1</td>
+        <td>create Pod fake-shop-postgres-0 in StatefulSet fake-shop-postgres successful</td>
+      </tr>
+      
+      <tr data-nome="fake-shop">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/fake-shop</td>
+        <td>1</td>
+        <td>Scaled up replica set fake-shop-57db54899c from 0 to 1</td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+  
+</main>
+
+</body></html>

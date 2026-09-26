@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrato — orion-stg</title>
+  <link rel="stylesheet" href="/static/tela.css">
+  <script src="/static/tela.js" defer=""></script>
+</head>
+<body data-namespace="orion-stg">
+  <header class="cabecalho">
+    <div class="destino">
+      <span class="rotulo">contexto</span> <strong>lab-sem-resposta</strong>
+      <span class="rotulo">cluster</span> <strong>https://10.255.255.1:6443</strong>
+      <span class="rotulo">namespace</span> <strong>orion-stg</strong>
+      <span class="selo">somente leitura</span>
+    </div>
+    
+    <form class="controles" method="get" action="/">
+      
+      <label>namespace
+        <input type="text" name="ns" value="orion-stg" maxlength="63" autocomplete="off" spellcheck="false" style="">
+      </label>
+      <button type="submit" id="abrir-namespace">abrir</button>
+      <span class="aviso-namespaces">A lista de namespaces não está disponível para esta credencial (namespaces não lidos: cluster sem resposta): digite o nome.</span>
+      
+      <label>buscar por nome
+        <input type="search" name="busca" id="busca" value="" autocomplete="off" spellcheck="false" style="">
+      </label>
+      <button type="button" id="atualizar-agora">atualizar agora</button>
+    </form>
+  </header>
+  <main id="painel">
+  
+  <p class="situacao">
+    
+    <span class="alerta">O cluster do contexto não respondeu (desde 22:08:34 UTC). Nada pôde ser lido; a aplicação continua tentando.</span>
+    
+    
+  </p>
+
+  <section class="bloco" data-painel="pods">
+    <h2>Pods <span class="escondidos"></span></h2>
+    
+    <p class="nao-lido">pods não lidos: cluster sem resposta</p>
+    
+  </section>
+
+  <section class="bloco" data-painel="deployments">
+    <h2>Deployments <span class="escondidos"></span></h2>
+    
+    <p class="nao-lido">deployments não lidos: cluster sem resposta</p>
+    
+  </section>
+
+  <section class="bloco" data-painel="services">
+    <h2>Services <span class="escondidos"></span></h2>
+    
+    <p class="nao-lido">services não lidos: cluster sem resposta</p>
+    
+  </section>
+
+  <section class="bloco" data-painel="eventos">
+    <h2>Eventos <span class="escondidos"></span></h2>
+    
+    <p class="nao-lido">eventos não lidos: cluster sem resposta</p>
+    
+  </section>
+  
+</main>
+
+</body></html>

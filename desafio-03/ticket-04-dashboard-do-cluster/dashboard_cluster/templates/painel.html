@@ -1,0 +1,120 @@
+<main id="painel">
+  {% if retrato.erro_de_namespace %}
+  <p class="alerta">{{ retrato.erro_de_namespace }}</p>
+  {% else %}
+  <p class="situacao">
+    {% if retrato.antigo %}
+    <span class="alerta">Retrato de há {{ retrato.horario|idade(agora) }} — cluster sem resposta desde {{ retrato.sem_resposta_desde.strftime('%H:%M:%S') }} UTC. A aplicação continua tentando.</span>
+    {% elif retrato.sem_resposta_desde %}
+    <span class="alerta">O cluster do contexto não respondeu (desde {{ retrato.sem_resposta_desde.strftime('%H:%M:%S') }} UTC). Nada pôde ser lido; a aplicação continua tentando.</span>
+    {% else %}
+    Retrato de {{ retrato.horario.strftime('%H:%M:%S') }} UTC.
+    {% endif %}
+    {% if retrato.credencial_recusada %}
+    <span class="alerta">A credencial do contexto foi recusada pelo cluster.
+      {% if contexto.usa_plugin %}A aplicação pede uma nova ao plugin de autenticação a cada atualização.{% else %}Renove a credencial por fora e reinicie a aplicação.{% endif %}</span>
+    {% endif %}
+  </p>
+
+  <section class="bloco" data-painel="pods">
+    <h2>Pods <span class="escondidos"></span></h2>
+    {% if not retrato.pods.lido %}
+    <p class="nao-lido">{{ retrato.pods.aviso|visivel }}</p>
+    {% elif not retrato.pods.itens %}
+    <p class="vazio">Nenhum pod no namespace.</p>
+    {% else %}
+    <table>
+      <thead><tr><th>nome</th><th>estado</th><th>prontos</th><th>reinícios</th><th>idade</th><th>detalhe</th></tr></thead>
+      <tbody>
+      {% for pod in retrato.pods.itens %}
+      <tr data-nome="{{ pod.nome|visivel }}"{% if pod.em_falha %} class="falha"{% endif %}>
+        <td>{{ pod.nome|visivel }}</td>
+        <td>{{ pod.estado|visivel }}</td>
+        <td>{{ pod.prontos }}</td>
+        <td>{{ pod.reinicios }}</td>
+        <td>{{ pod.criado_em|idade(agora) }}</td>
+        <td>
+          {% if pod.em_falha %}<div class="motivo">{{ pod.motivo_da_falha|visivel }}</div>{% endif %}
+          {% for termino in pod.ultimos_terminos %}<div>último término: {{ termino|visivel }}</div>{% endfor %}
+          {% for nome in pod.sem_verificacao %}<div class="sem-verificacao">{{ nome|visivel }}: pronto sem verificação: o processo subiu</div>{% endfor %}
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section class="bloco" data-painel="deployments">
+    <h2>Deployments <span class="escondidos"></span></h2>
+    {% if not retrato.deployments.lido %}
+    <p class="nao-lido">{{ retrato.deployments.aviso|visivel }}</p>
+    {% elif not retrato.deployments.itens %}
+    <p class="vazio">Nenhum deployment no namespace.</p>
+    {% else %}
+    <table>
+      <thead><tr><th>nome</th><th>prontas/desejadas</th><th>idade</th><th>motivo</th></tr></thead>
+      <tbody>
+      {% for deployment in retrato.deployments.itens %}
+      <tr data-nome="{{ deployment.nome|visivel }}"{% if deployment.abaixo %} class="falha"{% endif %}>
+        <td>{{ deployment.nome|visivel }}</td>
+        <td>{{ deployment.prontas }}/{{ deployment.desejadas }}</td>
+        <td>{{ deployment.criado_em|idade(agora) }}</td>
+        <td>{{ deployment.motivo|visivel }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section class="bloco" data-painel="services">
+    <h2>Services <span class="escondidos"></span></h2>
+    {% if not retrato.services.lido %}
+    <p class="nao-lido">{{ retrato.services.aviso|visivel }}</p>
+    {% elif not retrato.services.itens %}
+    <p class="vazio">Nenhum service no namespace.</p>
+    {% else %}
+    <table>
+      <thead><tr><th>nome</th><th>tipo</th><th>portas</th><th>endpoint</th></tr></thead>
+      <tbody>
+      {% for service, endpoint in retrato.services.itens %}
+      <tr data-nome="{{ service.nome|visivel }}"{% if endpoint.estado == 'sem endpoint' %} class="falha"{% endif %}>
+        <td>{{ service.nome|visivel }}</td>
+        <td>{{ service.tipo|visivel }}</td>
+        <td>{{ service.portas|visivel }}</td>
+        <td>{{ endpoint.texto|visivel }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+
+  <section class="bloco" data-painel="eventos">
+    <h2>Eventos <span class="escondidos"></span></h2>
+    {% if not retrato.eventos.lido %}
+    <p class="nao-lido">{{ retrato.eventos.aviso|visivel }}</p>
+    {% elif not retrato.eventos.itens %}
+    <p class="vazio">Nenhum evento recente no namespace.</p>
+    {% else %}
+    {% if retrato.eventos_fora %}<p class="fora">Mostrando os 200 mais recentes; {{ retrato.eventos_fora }} ficaram de fora.</p>{% endif %}
+    <table>
+      <thead><tr><th>há</th><th>tipo</th><th>motivo</th><th>objeto</th><th>contagem</th><th>mensagem</th></tr></thead>
+      <tbody>
+      {% for evento in retrato.eventos.itens %}
+      <tr data-nome="{{ evento.nome_do_objeto|visivel }}"{% if evento.tipo == 'Warning' %} class="falha"{% endif %}>
+        <td>{{ evento.quando|idade(agora) }}</td>
+        <td>{{ evento.tipo|visivel }}</td>
+        <td>{{ evento.motivo|visivel }}</td>
+        <td>{{ evento.objeto|visivel }}</td>
+        <td>{{ evento.contagem }}</td>
+        <td>{{ evento.mensagem|visivel }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </section>
+  {% endif %}
+</main>

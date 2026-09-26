@@ -1,0 +1,34 @@
+# Laboratorio do dashboard: sobe no kind os manifests que a skill de manifests gerou na
+# execucao 04 do Ticket 01, sem editar nenhum deles. Desvios, todos por cima:
+#   1. imagem: registry.metacortex.io so resolve dentro do parque; aponta para a de origem,
+#      com a mesma tag e o mesmo digest;
+#   2. o Namespace entra junto (no parque, a plataforma cria);
+#   3. o Secret que o relatorio da execucao manda criar a mao vem de um generator com senha
+#      de laboratorio;
+#   4. a readinessProbe do Deployment sai (ADR 008; sem-readiness.yaml).
+# Uso: kubectl kustomize --load-restrictor LoadRestrictionsNone . | kubectl apply -f -
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - ../../../../ticket-01-padrao-de-manifests/execucoes/04-escrita-fake-shop-stg/manifests/fake-shop-postgres.yaml
+  - ../../../../ticket-01-padrao-de-manifests/execucoes/04-escrita-fake-shop-stg/manifests/fake-shop-migracao.yaml
+  - ../../../../ticket-01-padrao-de-manifests/execucoes/04-escrita-fake-shop-stg/manifests/fake-shop.yaml
+images:
+  - name: registry.metacortex.io/orion/fake-shop
+    newName: docker.io/fabricioveronez/fake-shop
+  - name: registry.metacortex.io/orion/postgres
+    newName: docker.io/library/postgres
+secretGenerator:
+  - name: orion-fake-shop-db
+    namespace: orion-stg
+    literals:
+      - user=ecommerce
+      - password=senha-de-laboratorio
+generatorOptions:
+  disableNameSuffixHash: true
+patches:
+  - path: sem-readiness.yaml
+    target:
+      kind: Deployment
+      name: fake-shop

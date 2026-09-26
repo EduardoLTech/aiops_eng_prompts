@@ -1,0 +1,57 @@
+# Identidades do laboratorio do dashboard (ADR 007).
+# - dashboard-app: usuario exclusivo da aplicacao na sessao de evidencia; papel "view" do
+#   proprio Kubernetes (le quase tudo, sem Secret e sem escrita). A auditoria e filtrada
+#   por ele (PRD-0001, criterios de "auditoria").
+# - dashboard-restrito: imita o platform-ro do enunciado. Lista pods, services e eventos;
+#   NAO lista namespaces, deployments nem endpointslices (PRD-0001 P6, P19).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dashboard-lab
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dashboard-app
+  namespace: dashboard-lab
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: dashboard-restrito
+  namespace: dashboard-lab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dashboard-app-view
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: view
+subjects:
+  - kind: ServiceAccount
+    name: dashboard-app
+    namespace: dashboard-lab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: dashboard-restrito
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "services", "events"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: dashboard-restrito
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: dashboard-restrito
+subjects:
+  - kind: ServiceAccount
+    name: dashboard-restrito
+    namespace: dashboard-lab

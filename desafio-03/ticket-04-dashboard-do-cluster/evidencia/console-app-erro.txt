@@ -1,0 +1,13 @@
+requisição recusada (chave): /
+requisição recusada (chave): /
+requisição recusada (chave): /
+requisição recusada (chave): /static/tela.js
+requisição recusada (chave): /nao-existe
+requisição recusada (destino): /
+requisição recusada (destino): /
+requisição recusada (destino): /
+requisição recusada (destino): /
+requisição recusada (origem: Sec-Fetch-Site=cross-site): /painel
+requisição recusada (origem: Sec-Fetch-Site=same-site): /painel
+requisição recusada (destino): /
+requisição recusada (chave): /\x1bpainel

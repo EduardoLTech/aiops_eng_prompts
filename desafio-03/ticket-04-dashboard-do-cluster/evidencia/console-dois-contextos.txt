@@ -1,0 +1,2 @@
+contexto lab-app · cluster https://127.0.0.1:53479 · somente leitura
+abra http://127.0.0.1:49672/?chave=<chave-da-sessao>

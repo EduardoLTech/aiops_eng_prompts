@@ -1,0 +1,18 @@
+403  sem chave                        faltando: nenhum
+403  chave errada no cookie           faltando: nenhum
+403  chave vazia                      faltando: nenhum
+403  estático sem chave               faltando: nenhum
+403  rota inexistente sem chave       faltando: nenhum
+403  destino evil.example             faltando: nenhum
+403  destino localhost                faltando: nenhum
+403  destino localhost.               faltando: nenhum
+403  destino 127.0.0.2                faltando: nenhum
+403  outro site                       faltando: nenhum
+403  mesmo site, outra porta          faltando: nenhum
+403  destino original forjado         faltando: nenhum
+200  com cookie válido                faltando: nenhum
+200  estático com cookie              faltando: nenhum
+403  caminho com ESC                  faltando: nenhum
+conexão pelo IP de rede da máquina: recusada pelo IP de rede da máquina
+FLASK_DEBUG=1 e FLASK_RUN_HOST=0.0.0.0: escuta em ['127.0.0.1:57440']
+pedido ao depurador: 403

@@ -1,0 +1,636 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrato — helio-stg</title>
+  <link rel="stylesheet" href="/static/tela.css">
+  <script src="/static/tela.js" defer=""></script>
+</head>
+<body data-namespace="helio-stg">
+  <header class="cabecalho">
+    <div class="destino">
+      <span class="rotulo">contexto</span> <strong>lab-app</strong>
+      <span class="rotulo">cluster</span> <strong>https://127.0.0.1:53479</strong>
+      <span class="rotulo">namespace</span> <strong>helio-stg</strong>
+      <span class="selo">somente leitura</span>
+    </div>
+    
+    <form class="controles" method="get" action="/">
+      
+      <label>namespace
+        <select name="ns" id="seletor-de-namespace">
+          
+          <option value="carga-lab">carga-lab</option>
+          
+          <option value="cenarios-lab">cenarios-lab</option>
+          
+          <option value="dashboard-lab">dashboard-lab</option>
+          
+          <option value="default">default</option>
+          
+          <option value="helio-stg" selected="">helio-stg</option>
+          
+          <option value="kube-node-lease">kube-node-lease</option>
+          
+          <option value="kube-public">kube-public</option>
+          
+          <option value="kube-system">kube-system</option>
+          
+          <option value="local-path-storage">local-path-storage</option>
+          
+          <option value="orion-stg">orion-stg</option>
+          
+          
+        </select>
+      </label>
+      
+      <label>buscar por nome
+        <input type="search" name="busca" id="busca" value="" autocomplete="off" spellcheck="false" style="">
+      </label>
+      <button type="button" id="atualizar-agora">atualizar agora</button>
+    </form>
+  </header>
+  <main id="painel">
+  
+  <p class="situacao">
+    
+    Retrato de 22:07:46 UTC.
+    
+    
+  </p>
+
+  <section class="bloco" data-painel="pods">
+    <h2>Pods <span class="escondidos"></span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>estado</th><th>prontos</th><th>reinícios</th><th>idade</th><th>detalhe</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>kube-news-5bd867866d-sl44x</td>
+        <td>Running</td>
+        <td>1/1</td>
+        <td>10</td>
+        <td>1h</td>
+        <td>
+          
+          <div>último término: web: Error, código 1</div>
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>kube-news-db-0</td>
+        <td>Running</td>
+        <td>1/1</td>
+        <td>3</td>
+        <td>1h</td>
+        <td>
+          
+          <div>último término: postgres: Unknown, código 255</div>
+          
+        </td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="deployments">
+    <h2>Deployments <span class="escondidos"></span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>prontas/desejadas</th><th>idade</th><th>motivo</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="kube-news">
+        <td>kube-news</td>
+        <td>1/1</td>
+        <td>1h</td>
+        <td></td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="services">
+    <h2>Services <span class="escondidos"></span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>tipo</th><th>portas</th><th>endpoint</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="kube-news">
+        <td>kube-news</td>
+        <td>ClusterIP</td>
+        <td>80→http/TCP</td>
+        <td>com endpoint (1 pronto)</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db">
+        <td>kube-news-db</td>
+        <td>ClusterIP</td>
+        <td>5432→postgres/TCP</td>
+        <td>com endpoint (1 pronto)</td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="eventos">
+    <h2>Eventos <span class="escondidos"></span></h2>
+    
+    
+    <table>
+      <thead><tr><th>há</th><th>tipo</th><th>motivo</th><th>objeto</th><th>contagem</th><th>mensagem</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x" class="falha">
+        <td>56min</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>4</td>
+        <td>Readiness probe failed: Get "http://10.244.0.3:8080/ready": dial tcp 10.244.0.3:8080: connect: connection refused</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>2</td>
+        <td>Started container web</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>2</td>
+        <td>Container image "docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>2</td>
+        <td>Created container: web</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x" class="falha">
+        <td>56min</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>2</td>
+        <td>Back-off restarting failed container web in pod kube-news-5bd867866d-sl44x_helio-stg(dabd6975-8020-4bb5-927f-18d25ef0d54a)</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Started container postgres</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Created container: postgres</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Container image "docker.io/library/postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>5</td>
+        <td>Readiness probe failed: Get "http://10.244.0.6:8080/ready": dial tcp 10.244.0.6:8080: connect: connection refused</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>2</td>
+        <td>Container image "docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>2</td>
+        <td>Created container: web</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>2</td>
+        <td>Started container web</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>2</td>
+        <td>Back-off restarting failed container web in pod kube-news-5bd867866d-sl44x_helio-stg(dabd6975-8020-4bb5-927f-18d25ef0d54a)</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Readiness probe failed: 127.0.0.1:5432 - rejecting connections\x0a</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Started container postgres</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Container image "docker.io/library/postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Created container: postgres</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>3</td>
+        <td>Container image "docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>3</td>
+        <td>Created container: web</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>3</td>
+        <td>Started container web</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>5</td>
+        <td>Back-off restarting failed container web in pod kube-news-5bd867866d-sl44x_helio-stg(dabd6975-8020-4bb5-927f-18d25ef0d54a)</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>3</td>
+        <td>Readiness probe failed: Get "http://10.244.0.4:8080/ready": dial tcp 10.244.0.4:8080: connect: connection refused</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Started container postgres</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Created container: postgres</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Container image "docker.io/library/postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>8</td>
+        <td>Readiness probe failed: Get "http://10.244.0.12:8080/ready": dial tcp 10.244.0.12:8080: connect: connection refused</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>4</td>
+        <td>Created container: web</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>4</td>
+        <td>Started container web</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>3</td>
+        <td>Container image "docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>4</td>
+        <td>Back-off restarting failed container web in pod kube-news-5bd867866d-sl44x_helio-stg(dabd6975-8020-4bb5-927f-18d25ef0d54a)</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>2</td>
+        <td>Readiness probe failed: 127.0.0.1:5432 - no response\x0a</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Started container postgres</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Successfully pulled image "docker.io/library/postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24" in 25.506s (35.558s including waiting). Image size: 117212703 bytes.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Created container: postgres</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>1</td>
+        <td>Successfully pulled image "docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5" in 14.819s (14.819s including waiting). Image size: 64599163 bytes.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Pulling image "docker.io/library/postgres:17.11-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24"</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/kube-news-db-0</td>
+        <td>1</td>
+        <td>Successfully assigned helio-stg/kube-news-db-0 to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="data-kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ProvisioningSucceeded</td>
+        <td>PersistentVolumeClaim/data-kube-news-db-0</td>
+        <td>1</td>
+        <td>Successfully provisioned volume pvc-26250152-e5c5-4787-85b8-ef64ee4385d9</td>
+      </tr>
+      
+      <tr data-nome="data-kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ExternalProvisioning</td>
+        <td>PersistentVolumeClaim/data-kube-news-db-0</td>
+        <td>3</td>
+        <td>Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>1</td>
+        <td>Pulling image "docker.io/fabricioveronez/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5"</td>
+      </tr>
+      
+      <tr data-nome="data-kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>WaitForFirstConsumer</td>
+        <td>PersistentVolumeClaim/data-kube-news-db-0</td>
+        <td>1</td>
+        <td>waiting for first consumer to be created before binding</td>
+      </tr>
+      
+      <tr data-nome="data-kube-news-db-0">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Provisioning</td>
+        <td>PersistentVolumeClaim/data-kube-news-db-0</td>
+        <td>1</td>
+        <td>External provisioner is provisioning volume for claim "helio-stg/data-kube-news-db-0"</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d-sl44x">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/kube-news-5bd867866d-sl44x</td>
+        <td>1</td>
+        <td>Successfully assigned helio-stg/kube-news-5bd867866d-sl44x to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="kube-news-5bd867866d">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/kube-news-5bd867866d</td>
+        <td>1</td>
+        <td>Created pod: kube-news-5bd867866d-sl44x</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>StatefulSet/kube-news-db</td>
+        <td>1</td>
+        <td>create Claim data-kube-news-db-0 Pod kube-news-db-0 in StatefulSet kube-news-db success</td>
+      </tr>
+      
+      <tr data-nome="kube-news-db">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>StatefulSet/kube-news-db</td>
+        <td>1</td>
+        <td>create Pod kube-news-db-0 in StatefulSet kube-news-db successful</td>
+      </tr>
+      
+      <tr data-nome="kube-news">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/kube-news</td>
+        <td>1</td>
+        <td>Scaled up replica set kube-news-5bd867866d from 0 to 1</td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+  
+</main>
+
+</body></html>

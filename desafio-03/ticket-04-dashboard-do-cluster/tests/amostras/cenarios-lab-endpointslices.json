@@ -1,0 +1,133 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "addressType": "IPv4",
+            "apiVersion": "discovery.k8s.io/v1",
+            "endpoints": [
+                {
+                    "addresses": [
+                        "10.244.0.19"
+                    ],
+                    "conditions": {
+                        "ready": false,
+                        "serving": false,
+                        "terminating": false
+                    },
+                    "nodeName": "metacortex-lab-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "nunca-pronto-549dbb65f5-lkjrd",
+                        "namespace": "cenarios-lab",
+                        "uid": "9bfc6f26-7ba3-4a00-9841-2c7452897420"
+                    }
+                }
+            ],
+            "kind": "EndpointSlice",
+            "metadata": {
+                "annotations": {
+                    "endpoints.kubernetes.io/last-change-trigger-time": "2026-09-26T20:40:52Z"
+                },
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "generateName": "nunca-pronto-",
+                "generation": 2,
+                "labels": {
+                    "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+                    "kubernetes.io/service-name": "nunca-pronto"
+                },
+                "name": "nunca-pronto-c76jq",
+                "namespace": "cenarios-lab",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "nunca-pronto",
+                        "uid": "6b31f68b-732f-4c72-9a50-a44d708dfdf7"
+                    }
+                ],
+                "resourceVersion": "1889",
+                "uid": "7291b1b0-9887-4521-8bac-08d293b81398"
+            },
+            "ports": [
+                {
+                    "name": "",
+                    "port": 8080,
+                    "protocol": "TCP"
+                }
+            ]
+        },
+        {
+            "addressType": "IPv4",
+            "apiVersion": "discovery.k8s.io/v1",
+            "endpoints": [
+                {
+                    "addresses": [
+                        "10.0.0.10"
+                    ],
+                    "conditions": {}
+                }
+            ],
+            "kind": "EndpointSlice",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"addressType\":\"IPv4\",\"apiVersion\":\"discovery.k8s.io/v1\",\"endpoints\":[{\"addresses\":[\"10.0.0.10\"]}],\"kind\":\"EndpointSlice\",\"metadata\":{\"annotations\":{},\"labels\":{\"kubernetes.io/service-name\":\"publicado-a-mao\"},\"name\":\"publicado-a-mao-1\",\"namespace\":\"cenarios-lab\"},\"ports\":[{\"port\":80}]}\n"
+                },
+                "creationTimestamp": "2026-09-26T20:40:53Z",
+                "generation": 1,
+                "labels": {
+                    "kubernetes.io/service-name": "publicado-a-mao"
+                },
+                "name": "publicado-a-mao-1",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1836",
+                "uid": "0cda741d-9fd2-4391-9eab-4b281c220664"
+            },
+            "ports": [
+                {
+                    "name": "",
+                    "port": 80,
+                    "protocol": "TCP"
+                }
+            ]
+        },
+        {
+            "addressType": "IPv4",
+            "apiVersion": "discovery.k8s.io/v1",
+            "endpoints": null,
+            "kind": "EndpointSlice",
+            "metadata": {
+                "annotations": {
+                    "endpoints.kubernetes.io/last-change-trigger-time": "2026-09-26T20:40:52Z"
+                },
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "generateName": "sem-pod-",
+                "generation": 1,
+                "labels": {
+                    "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+                    "kubernetes.io/service-name": "sem-pod"
+                },
+                "name": "sem-pod-kxcj9",
+                "namespace": "cenarios-lab",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "sem-pod",
+                        "uid": "642a201a-80f0-4dd3-8f8c-aaa21d5b17c3"
+                    }
+                ],
+                "resourceVersion": "1829",
+                "uid": "9534ea23-28d6-489f-b959-d0d6a1c1f4cb"
+            },
+            "ports": null
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

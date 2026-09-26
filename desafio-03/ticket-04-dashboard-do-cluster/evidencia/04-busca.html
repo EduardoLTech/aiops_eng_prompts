@@ -1,0 +1,1482 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrato — cenarios-lab</title>
+  <link rel="stylesheet" href="/static/tela.css">
+  <script src="/static/tela.js" defer=""></script>
+</head>
+<body data-namespace="cenarios-lab">
+  <header class="cabecalho">
+    <div class="destino">
+      <span class="rotulo">contexto</span> <strong>lab-app</strong>
+      <span class="rotulo">cluster</span> <strong>https://127.0.0.1:53479</strong>
+      <span class="rotulo">namespace</span> <strong>cenarios-lab</strong>
+      <span class="selo">somente leitura</span>
+    </div>
+    
+    <form class="controles" method="get" action="/">
+      
+      <label>namespace
+        <select name="ns" id="seletor-de-namespace">
+          
+          <option value="carga-lab">carga-lab</option>
+          
+          <option value="cenarios-lab" selected="">cenarios-lab</option>
+          
+          <option value="dashboard-lab">dashboard-lab</option>
+          
+          <option value="default">default</option>
+          
+          <option value="helio-stg">helio-stg</option>
+          
+          <option value="kube-node-lease">kube-node-lease</option>
+          
+          <option value="kube-public">kube-public</option>
+          
+          <option value="kube-system">kube-system</option>
+          
+          <option value="local-path-storage">local-path-storage</option>
+          
+          <option value="orion-stg">orion-stg</option>
+          
+          
+        </select>
+      </label>
+      
+      <label>buscar por nome
+        <input type="search" name="busca" id="busca" value="" autocomplete="off" spellcheck="false" style="">
+      </label>
+      <button type="button" id="atualizar-agora">atualizar agora</button>
+    </form>
+  </header>
+  <main id="painel">
+  
+  <p class="situacao">
+    
+    Retrato de 22:07:49 UTC.
+    
+    
+  </p>
+
+  <section class="bloco" data-painel="pods">
+    <h2>Pods <span class="escondidos">(4 escondidos pela busca)</span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>estado</th><th>prontos</th><th>reinícios</th><th>idade</th><th>detalhe</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>ImagePullBackOff</td>
+        <td>0/1</td>
+        <td>0</td>
+        <td>1h</td>
+        <td>
+          <div class="motivo">ImagePullBackOff — Back-off pulling image "registry.invalid/nao-existe:1": ErrImagePull: failed to pull and unpack image "registry.invalid/nao-existe:1": failed to resolve reference "registry.invalid/nao-existe:1": failed to do request: Head "https://registry.invalid/v2/nao-existe/manifests/1": dial tcp: lookup registry.invalid on 192.168.65.254:53: no such host</div>
+          
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" class="falha" hidden="">
+        <td>memoria-estourada-9896d665d-9c446</td>
+        <td>CrashLoopBackOff</td>
+        <td>0/1</td>
+        <td>31</td>
+        <td>1h</td>
+        <td>
+          <div class="motivo">CrashLoopBackOff — back-off 5m0s restarting failed container=app pod=memoria-estourada-9896d665d-9c446_cenarios-lab(5681f157-9e59-49ec-9041-9d047f0a8842)</div>
+          <div>último término: app: OOMKilled, código 137</div>
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="nao-agendavel" class="falha" hidden="">
+        <td>nao-agendavel</td>
+        <td>Pending</td>
+        <td>0/1</td>
+        <td>0</td>
+        <td>1h</td>
+        <td>
+          <div class="motivo">Unschedulable — 0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.</div>
+          
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>nunca-pronto-549dbb65f5-wg75z</td>
+        <td>Running</td>
+        <td>0/1</td>
+        <td>1</td>
+        <td>57min</td>
+        <td>
+          
+          <div>último término: app: Unknown, código 255</div>
+          
+        </td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" class="falha" hidden="">
+        <td>processo-que-sai-6c4564994c-fhvkz</td>
+        <td>CrashLoopBackOff</td>
+        <td>0/1</td>
+        <td>32</td>
+        <td>1h</td>
+        <td>
+          <div class="motivo">CrashLoopBackOff — back-off 5m0s restarting failed container=app pod=processo-que-sai-6c4564994c-fhvkz_cenarios-lab(c40b93e3-78b0-4db0-ae8b-c139b2860beb)</div>
+          <div>último término: app: Error, código 1 — &lt;img src=x onerror=alert(1)&gt; \x1b[31mvermelho \u202einvertido " onmouseover=alert(2) x="</div>
+          
+        </td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="deployments">
+    <h2>Deployments <span class="escondidos">(3 escondidos pela busca)</span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>prontas/desejadas</th><th>idade</th><th>motivo</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="imagem-inexistente" class="falha" hidden="">
+        <td>imagem-inexistente</td>
+        <td>0/1</td>
+        <td>1h</td>
+        <td>MinimumReplicasUnavailable</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada" class="falha" hidden="">
+        <td>memoria-estourada</td>
+        <td>0/1</td>
+        <td>1h</td>
+        <td>MinimumReplicasUnavailable</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto" class="falha">
+        <td>nunca-pronto</td>
+        <td>0/1</td>
+        <td>1h</td>
+        <td>MinimumReplicasUnavailable</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai" class="falha" hidden="">
+        <td>processo-que-sai</td>
+        <td>0/1</td>
+        <td>1h</td>
+        <td>MinimumReplicasUnavailable</td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="services">
+    <h2>Services <span class="escondidos">(4 escondidos pela busca)</span></h2>
+    
+    <table>
+      <thead><tr><th>nome</th><th>tipo</th><th>portas</th><th>endpoint</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="externo" hidden="">
+        <td>externo</td>
+        <td>ExternalName</td>
+        <td></td>
+        <td>não se aplica</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>nunca-pronto</td>
+        <td>ClusterIP</td>
+        <td>80→8080/TCP</td>
+        <td>endpoint não pronto</td>
+      </tr>
+      
+      <tr data-nome="publicado-a-mao" hidden="">
+        <td>publicado-a-mao</td>
+        <td>ClusterIP</td>
+        <td>80/TCP</td>
+        <td>com endpoint (1 pronto)</td>
+      </tr>
+      
+      <tr data-nome="sem-pod" class="falha" hidden="">
+        <td>sem-pod</td>
+        <td>ClusterIP</td>
+        <td>80/TCP</td>
+        <td>sem endpoint</td>
+      </tr>
+      
+      <tr data-nome="sem-seletor" hidden="">
+        <td>sem-seletor</td>
+        <td>ClusterIP</td>
+        <td>80/TCP</td>
+        <td>não se aplica</td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+
+  <section class="bloco" data-painel="eventos">
+    <h2>Eventos <span class="escondidos">(82 escondidos pela busca)</span></h2>
+    
+    
+    <table>
+      <thead><tr><th>há</th><th>tipo</th><th>motivo</th><th>objeto</th><th>contagem</th><th>mensagem</th></tr></thead>
+      <tbody>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1min</td>
+        <td>Normal</td>
+        <td>BackOff</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>241</td>
+        <td>Back-off pulling image "registry.invalid/nao-existe:1"</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1min</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>241</td>
+        <td>Error: ImagePullBackOff</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" class="falha" hidden="">
+        <td>1min</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>254</td>
+        <td>Back-off restarting failed container app in pod processo-que-sai-6c4564994c-fhvkz_cenarios-lab(c40b93e3-78b0-4db0-ae8b-c139b2860beb)</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" class="falha" hidden="">
+        <td>1min</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>251</td>
+        <td>Back-off restarting failed container app in pod memoria-estourada-9896d665d-9c446_cenarios-lab(5681f157-9e59-49ec-9041-9d047f0a8842)</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z" class="falha">
+        <td>1min</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>681</td>
+        <td>Readiness probe failed: </td>
+      </tr>
+      
+      <tr data-nome="nao-agendavel" class="falha" hidden="">
+        <td>3min</td>
+        <td>Warning</td>
+        <td>FailedScheduling</td>
+        <td>Pod/nao-agendavel</td>
+        <td>11</td>
+        <td>0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>3min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>15</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>4min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>15</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>29min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>10</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>30min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>10</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>34min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>9</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>35min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>9</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>53min</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Pulling image "registry.invalid/nao-existe:1"</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>53min</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Failed to pull image "registry.invalid/nao-existe:1": failed to pull and unpack image "registry.invalid/nao-existe:1": failed to resolve reference "registry.invalid/nao-existe:1": failed to do request: Head "https://registry.invalid/v2/nao-existe/manifests/1": dial tcp: lookup registry.invalid on 192.168.65.254:53: no such host</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>53min</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Error: ErrImagePull</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>56min</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>56min</td>
+        <td>Warning</td>
+        <td>FailedMount</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>1</td>
+        <td>MountVolume.SetUp failed for volume "kube-api-access-v6blk" : [failed to fetch token: serviceaccounts "default" is forbidden: User "system:node:metacortex-lab-control-plane" cannot create resource "serviceaccounts/token" in API group "" in the namespace "cenarios-lab": no relationship found between node 'metacortex-lab-control-plane' and this object, failed to sync configmap cache: timed out waiting for the condition]</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" class="falha" hidden="">
+        <td>56min</td>
+        <td>Warning</td>
+        <td>FailedMount</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>1</td>
+        <td>MountVolume.SetUp failed for volume "kube-api-access-lg95c" : failed to sync configmap cache: timed out waiting for the condition</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq" class="falha">
+        <td>56min</td>
+        <td>Warning</td>
+        <td>FailedMount</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>MountVolume.SetUp failed for volume "kube-api-access-pgnk4" : failed to sync configmap cache: timed out waiting for the condition</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z" class="falha">
+        <td>56min</td>
+        <td>Warning</td>
+        <td>FailedMount</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>MountVolume.SetUp failed for volume "kube-api-access-ksggf" : failed to sync configmap cache: timed out waiting for the condition</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" class="falha" hidden="">
+        <td>56min</td>
+        <td>Warning</td>
+        <td>FailedMount</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>1</td>
+        <td>MountVolume.SetUp failed for volume "kube-api-access-cjqbv" : [failed to fetch token: serviceaccounts "default" is forbidden: User "system:node:metacortex-lab-control-plane" cannot create resource "serviceaccounts/token" in API group "" in the namespace "cenarios-lab": no relationship found between node 'metacortex-lab-control-plane' and this object, failed to sync configmap cache: timed out waiting for the condition]</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>Killing</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Stopping container app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>SuccessfulDelete</td>
+        <td>ReplicaSet/nunca-pronto-549dbb65f5</td>
+        <td>1</td>
+        <td>Deleted pod: nunca-pronto-549dbb65f5-7vcsq</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/nunca-pronto</td>
+        <td>1</td>
+        <td>Scaled down replica set nunca-pronto-549dbb65f5 from 2 to 1</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z" class="falha">
+        <td>57min</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>3</td>
+        <td>Readiness probe failed: </td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>7</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>7</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>7</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-wg75z">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-wg75z</td>
+        <td>1</td>
+        <td>Successfully assigned cenarios-lab/nunca-pronto-549dbb65f5-wg75z to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/nunca-pronto-549dbb65f5</td>
+        <td>1</td>
+        <td>Created pod: nunca-pronto-549dbb65f5-wg75z</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>57min</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/nunca-pronto</td>
+        <td>1</td>
+        <td>Scaled up replica set nunca-pronto-549dbb65f5 from 1 to 2</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" class="falha" hidden="">
+        <td>58min</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>45</td>
+        <td>Back-off restarting failed container app in pod memoria-estourada-9896d665d-9c446_cenarios-lab(5681f157-9e59-49ec-9041-9d047f0a8842)</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" class="falha" hidden="">
+        <td>58min</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>46</td>
+        <td>Back-off restarting failed container app in pod processo-que-sai-6c4564994c-fhvkz_cenarios-lab(c40b93e3-78b0-4db0-ae8b-c139b2860beb)</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>58min</td>
+        <td>Normal</td>
+        <td>BackOff</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>43</td>
+        <td>Back-off pulling image "registry.invalid/nao-existe:1"</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>58min</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>43</td>
+        <td>Error: ImagePullBackOff</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq" class="falha">
+        <td>58min</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>126</td>
+        <td>Readiness probe failed: </td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>6</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>6</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>6</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="nao-agendavel" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>FailedScheduling</td>
+        <td>Pod/nao-agendavel</td>
+        <td>2</td>
+        <td>0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Pulling image "registry.invalid/nao-existe:1"</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Failed to pull image "registry.invalid/nao-existe:1": failed to pull and unpack image "registry.invalid/nao-existe:1": failed to resolve reference "registry.invalid/nao-existe:1": failed to do request: Head "https://registry.invalid/v2/nao-existe/manifests/1": dial tcp: lookup registry.invalid on 192.168.65.254:53: no such host</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Error: ErrImagePull</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>22</td>
+        <td>Readiness probe failed: </td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Killing</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Stopping container app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulDelete</td>
+        <td>ReplicaSet/nunca-pronto-549dbb65f5</td>
+        <td>1</td>
+        <td>Deleted pod: nunca-pronto-549dbb65f5-lkjrd</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/nunca-pronto</td>
+        <td>1</td>
+        <td>Scaled down replica set nunca-pronto-549dbb65f5 from 2 to 1</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>3</td>
+        <td>Readiness probe failed: </td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>7</td>
+        <td>Back-off restarting failed container app in pod memoria-estourada-9896d665d-9c446_cenarios-lab(5681f157-9e59-49ec-9041-9d047f0a8842)</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>8</td>
+        <td>Back-off restarting failed container app in pod processo-que-sai-6c4564994c-fhvkz_cenarios-lab(c40b93e3-78b0-4db0-ae8b-c139b2860beb)</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-7vcsq">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-7vcsq</td>
+        <td>1</td>
+        <td>Successfully assigned cenarios-lab/nunca-pronto-549dbb65f5-7vcsq to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/nunca-pronto-549dbb65f5</td>
+        <td>1</td>
+        <td>Created pod: nunca-pronto-549dbb65f5-7vcsq</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/nunca-pronto</td>
+        <td>1</td>
+        <td>Scaled up replica set nunca-pronto-549dbb65f5 from 1 to 2</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>BackOff</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Back-off pulling image "registry.invalid/nao-existe:1"</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Error: ImagePullBackOff</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>3</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>3</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>3</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>3</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>3</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>3</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>3</td>
+        <td>Pulling image "registry.invalid/nao-existe:1"</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>3</td>
+        <td>Failed to pull image "registry.invalid/nao-existe:1": failed to pull and unpack image "registry.invalid/nao-existe:1": failed to resolve reference "registry.invalid/nao-existe:1": failed to do request: Head "https://registry.invalid/v2/nao-existe/manifests/1": dial tcp: lookup registry.invalid on 192.168.65.254:53: no such host</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>3</td>
+        <td>Error: ErrImagePull</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="nao-agendavel" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>FailedScheduling</td>
+        <td>Pod/nao-agendavel</td>
+        <td>2</td>
+        <td>0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SandboxChanged</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>1</td>
+        <td>Pod sandbox changed, it will be killed and re-created.</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-5zcsk" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/nunca-pronto-549dbb65f5-5zcsk</td>
+        <td>3</td>
+        <td>Readiness probe failed: </td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-5zcsk">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Killing</td>
+        <td>Pod/nunca-pronto-549dbb65f5-5zcsk</td>
+        <td>1</td>
+        <td>Stopping container app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulDelete</td>
+        <td>ReplicaSet/nunca-pronto-549dbb65f5</td>
+        <td>1</td>
+        <td>Deleted pod: nunca-pronto-549dbb65f5-5zcsk</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/nunca-pronto</td>
+        <td>1</td>
+        <td>Scaled down replica set nunca-pronto-549dbb65f5 from 2 to 1</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-5zcsk">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-5zcsk</td>
+        <td>1</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-5zcsk">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/nunca-pronto-549dbb65f5-5zcsk</td>
+        <td>1</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-5zcsk">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/nunca-pronto-549dbb65f5-5zcsk</td>
+        <td>1</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-5zcsk">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-5zcsk</td>
+        <td>1</td>
+        <td>Successfully assigned cenarios-lab/nunca-pronto-549dbb65f5-5zcsk to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/nunca-pronto-549dbb65f5</td>
+        <td>1</td>
+        <td>Created pod: nunca-pronto-549dbb65f5-5zcsk</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/nunca-pronto</td>
+        <td>1</td>
+        <td>Scaled up replica set nunca-pronto-549dbb65f5 from 1 to 2</td>
+      </tr>
+      
+      <tr data-nome="nao-agendavel" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>FailedScheduling</td>
+        <td>Pod/nao-agendavel</td>
+        <td>4</td>
+        <td>0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>70</td>
+        <td>Back-off restarting failed container app in pod memoria-estourada-9896d665d-9c446_cenarios-lab(5681f157-9e59-49ec-9041-9d047f0a8842)</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>BackOff</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>67</td>
+        <td>Back-off restarting failed container app in pod processo-que-sai-6c4564994c-fhvkz_cenarios-lab(c40b93e3-78b0-4db0-ae8b-c139b2860beb)</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd" class="falha">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Unhealthy</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>189</td>
+        <td>Readiness probe failed: </td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>BackOff</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>65</td>
+        <td>Back-off pulling image "registry.invalid/nao-existe:1"</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>65</td>
+        <td>Error: ImagePullBackOff</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>8</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>8</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>7</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>8</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>8</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>7</td>
+        <td>Container image "busybox:1.37" already present on machine</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Pulling image "registry.invalid/nao-existe:1"</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Failed to pull image "registry.invalid/nao-existe:1": failed to pull and unpack image "registry.invalid/nao-existe:1": failed to resolve reference "registry.invalid/nao-existe:1": failed to do request: Head "https://registry.invalid/v2/nao-existe/manifests/1": dial tcp: lookup registry.invalid on 192.168.65.254:53: no such host</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" class="falha" hidden="">
+        <td>1h</td>
+        <td>Warning</td>
+        <td>Failed</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>5</td>
+        <td>Error: ErrImagePull</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Successfully pulled image "busybox:1.37" in 1.314s (15.126s including waiting). Image size: 2222118 bytes.</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Created</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Created container: app</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Started</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Started container app</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>1</td>
+        <td>Successfully pulled image "busybox:1.37" in 2.405s (13.925s including waiting). Image size: 2222118 bytes.</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulled</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>1</td>
+        <td>Successfully pulled image "busybox:1.37" in 11.646s (11.646s including waiting). Image size: 2222118 bytes.</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Pulling image "busybox:1.37"</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>1</td>
+        <td>Pulling image "busybox:1.37"</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Pulling</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>1</td>
+        <td>Pulling image "busybox:1.37"</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d-9c446" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/memoria-estourada-9896d665d-9c446</td>
+        <td>1</td>
+        <td>Successfully assigned cenarios-lab/memoria-estourada-9896d665d-9c446 to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada-9896d665d" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/memoria-estourada-9896d665d</td>
+        <td>1</td>
+        <td>Created pod: memoria-estourada-9896d665d-9c446</td>
+      </tr>
+      
+      <tr data-nome="memoria-estourada" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/memoria-estourada</td>
+        <td>1</td>
+        <td>Scaled up replica set memoria-estourada-9896d665d from 0 to 1</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5-lkjrd">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/nunca-pronto-549dbb65f5-lkjrd</td>
+        <td>1</td>
+        <td>Successfully assigned cenarios-lab/nunca-pronto-549dbb65f5-lkjrd to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto-549dbb65f5">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/nunca-pronto-549dbb65f5</td>
+        <td>1</td>
+        <td>Created pod: nunca-pronto-549dbb65f5-lkjrd</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/nunca-pronto</td>
+        <td>1</td>
+        <td>Scaled up replica set nunca-pronto-549dbb65f5 from 0 to 1</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c-fhvkz" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/processo-que-sai-6c4564994c-fhvkz</td>
+        <td>1</td>
+        <td>Successfully assigned cenarios-lab/processo-que-sai-6c4564994c-fhvkz to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai-6c4564994c" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/processo-que-sai-6c4564994c</td>
+        <td>1</td>
+        <td>Created pod: processo-que-sai-6c4564994c-fhvkz</td>
+      </tr>
+      
+      <tr data-nome="processo-que-sai" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/processo-que-sai</td>
+        <td>1</td>
+        <td>Scaled up replica set processo-que-sai-6c4564994c from 0 to 1</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd-q7f47" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>Scheduled</td>
+        <td>Pod/imagem-inexistente-7d6bd7b4cd-q7f47</td>
+        <td>1</td>
+        <td>Successfully assigned cenarios-lab/imagem-inexistente-7d6bd7b4cd-q7f47 to metacortex-lab-control-plane</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente-7d6bd7b4cd" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SuccessfulCreate</td>
+        <td>ReplicaSet/imagem-inexistente-7d6bd7b4cd</td>
+        <td>1</td>
+        <td>Created pod: imagem-inexistente-7d6bd7b4cd-q7f47</td>
+      </tr>
+      
+      <tr data-nome="imagem-inexistente" hidden="">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>ScalingReplicaSet</td>
+        <td>Deployment/imagem-inexistente</td>
+        <td>1</td>
+        <td>Scaled up replica set imagem-inexistente-7d6bd7b4cd from 0 to 1</td>
+      </tr>
+      
+      <tr data-nome="nunca-pronto">
+        <td>1h</td>
+        <td>Normal</td>
+        <td>SerieDeRepeticoes</td>
+        <td>Pod/nunca-pronto</td>
+        <td>4</td>
+        <td>evento emitido pela API nova, com serie</td>
+      </tr>
+      
+      <tr data-nome="&lt;script&gt;alert(3)&lt;/script&gt;" class="falha" hidden="">
+        <td>2h</td>
+        <td>Warning</td>
+        <td>Hostil&lt;b&gt;</td>
+        <td>Pod/&lt;script&gt;alert(3)&lt;/script&gt;</td>
+        <td>3</td>
+        <td>&lt;script&gt;alert(4)&lt;/script&gt; \x1b[2Kapagou \u202eoiverni</td>
+      </tr>
+      
+      </tbody>
+    </table>
+    
+  </section>
+  
+</main>
+
+</body></html>

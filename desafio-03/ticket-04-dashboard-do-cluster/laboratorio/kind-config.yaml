@@ -1,0 +1,30 @@
+# Cluster do laboratorio do dashboard (ADR 007): no unico, com auditoria do apiserver
+# gravada em /var/log/kubernetes/auditoria.log dentro do no.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: metacortex-lab
+nodes:
+  - role: control-plane
+    extraMounts:
+      - hostPath: ./auditoria.yaml
+        containerPath: /etc/kubernetes/politicas/auditoria.yaml
+        readOnly: true
+    kubeadmConfigPatches:
+      - |
+        kind: ClusterConfiguration
+        apiServer:
+          extraArgs:
+            audit-policy-file: /etc/kubernetes/politicas/auditoria.yaml
+            audit-log-path: /var/log/kubernetes/auditoria.log
+            audit-log-maxsize: "100"
+          extraVolumes:
+            - name: politicas
+              hostPath: /etc/kubernetes/politicas
+              mountPath: /etc/kubernetes/politicas
+              readOnly: true
+              pathType: DirectoryOrCreate
+            - name: auditoria
+              hostPath: /var/log/kubernetes
+              mountPath: /var/log/kubernetes
+              readOnly: false
+              pathType: DirectoryOrCreate

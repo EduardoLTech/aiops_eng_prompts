@@ -1,0 +1,6 @@
+# rodado a partir de C:\estudo\sandbox\kube-news-skill\ (so .claude/skills copiado de desafio-03/)
+claude -p "$(cat prompt.txt)" \
+  --permission-mode acceptEdits \
+  --allowedTools "Read,Grep,Glob,Write,Edit,Skill,Bash(python3 *conferir_manifests.py*),Bash(python *conferir_manifests.py*),Bash(python3 *inspecionar_imagem.py*),Bash(python *inspecionar_imagem.py*)" \
+  --disallowedTools "Bash(kubectl *)" \
+  --output-format stream-json --verbose

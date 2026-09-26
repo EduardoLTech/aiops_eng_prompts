@@ -1,0 +1,149 @@
+# Cenarios do laboratorio do dashboard: um objeto para cada estado que as specs pedem
+# (PRD-0001 P7-P11, P24). Namespace proprio, fora dos workloads.
+# Uso: kubectl --context kind-metacortex-lab apply -f laboratorio/cenarios/estados.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: cenarios-lab
+---
+# P8: imagem inexistente -> ErrImagePull / ImagePullBackOff
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: imagem-inexistente, namespace: cenarios-lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: imagem-inexistente}}
+  template:
+    metadata: {labels: {app: imagem-inexistente}}
+    spec:
+      containers:
+        - name: app
+          image: registry.invalid/nao-existe:1
+---
+# P7/P8/P24: processo que sai com erro e escreve mensagem de termino hostil
+# (marcacao de pagina, ESC e inversao de direcao) -> CrashLoopBackOff, ultimo termino Error
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: processo-que-sai, namespace: cenarios-lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: processo-que-sai}}
+  template:
+    metadata: {labels: {app: processo-que-sai}}
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.37
+          command:
+            - sh
+            - -c
+            - |
+              printf '<img src=x onerror=alert(1)> \033[31mvermelho \342\200\256invertido " onmouseover=alert(2) x="' > /dev/termination-log
+              sleep 2
+              exit 1
+---
+# P7: OOMKilled, codigo 137
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: memoria-estourada, namespace: cenarios-lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: memoria-estourada}}
+  template:
+    metadata: {labels: {app: memoria-estourada}}
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.37
+          command: ["sh", "-c", "sleep 3; tail /dev/zero"]
+          resources: {limits: {memory: 16Mi}}
+---
+# P8: pod que nao pode ser agendado (evento do agendador vem pela API nova de eventos)
+apiVersion: v1
+kind: Pod
+metadata: {name: nao-agendavel, namespace: cenarios-lab}
+spec:
+  containers:
+    - name: app
+      image: busybox:1.37
+      command: ["sleep", "3600"]
+      resources: {requests: {cpu: "500"}}
+---
+# P10: endpoint nao pronto (readiness que sempre falha)
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: nunca-pronto, namespace: cenarios-lab}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: nunca-pronto}}
+  template:
+    metadata: {labels: {app: nunca-pronto}}
+    spec:
+      containers:
+        - name: app
+          image: busybox:1.37
+          command: ["sleep", "3600"]
+          readinessProbe:
+            exec: {command: ["false"]}
+            periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata: {name: nunca-pronto, namespace: cenarios-lab}
+spec:
+  selector: {app: nunca-pronto}
+  ports: [{port: 80, targetPort: 8080}]
+---
+# P10: sem endpoint (seletor sem pod)
+apiVersion: v1
+kind: Service
+metadata: {name: sem-pod, namespace: cenarios-lab}
+spec:
+  selector: {app: ninguem}
+  ports: [{port: 80}]
+---
+# P10: nao se aplica (ExternalName)
+apiVersion: v1
+kind: Service
+metadata: {name: externo, namespace: cenarios-lab}
+spec:
+  type: ExternalName
+  externalName: exemplo.invalid
+---
+# P10: sem seletor e sem nenhum slice -> nao se aplica
+apiVersion: v1
+kind: Service
+metadata: {name: sem-seletor, namespace: cenarios-lab}
+spec:
+  ports: [{port: 80}]
+---
+# P10: sem seletor com endereco publicado a mao -> com endpoint
+apiVersion: v1
+kind: Service
+metadata: {name: publicado-a-mao, namespace: cenarios-lab}
+spec:
+  ports: [{port: 80}]
+---
+apiVersion: discovery.k8s.io/v1
+kind: EndpointSlice
+metadata:
+  name: publicado-a-mao-1
+  namespace: cenarios-lab
+  labels: {kubernetes.io/service-name: publicado-a-mao}
+addressType: IPv4
+ports: [{port: 80}]
+endpoints:
+  - addresses: ["10.0.0.10"]
+---
+# P24: evento com texto hostil (marcacao, ESC, inversao de direcao)
+apiVersion: v1
+kind: Event
+metadata: {name: evento-hostil, namespace: cenarios-lab}
+involvedObject: {kind: Pod, name: "<script>alert(3)</script>", namespace: cenarios-lab}
+reason: "Hostil<b>"
+message: "<script>alert(4)</script> \x1b[2Kapagou ‮oiverni"
+type: Warning
+count: 3
+firstTimestamp: "2026-09-26T20:00:00Z"
+lastTimestamp: "2026-09-26T20:05:00Z"
+source: {component: laboratorio}

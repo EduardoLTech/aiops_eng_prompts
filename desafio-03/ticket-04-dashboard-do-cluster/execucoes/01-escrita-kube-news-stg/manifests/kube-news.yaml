@@ -1,0 +1,125 @@
+# kube-news (Node.js/Express) do cliente helio em staging.
+# Credenciais do banco vêm do Secret helio-kube-news-db (criado fora do Git, ver relatorio.md).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: kube-news
+  namespace: helio-stg
+  labels:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: helio-stg
+    app.kubernetes.io/part-of: helio
+    app.kubernetes.io/managed-by: platform
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kube-news
+  namespace: helio-stg
+  labels:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: helio-stg
+    app.kubernetes.io/part-of: helio
+    app.kubernetes.io/managed-by: platform
+data:
+  # nomes lidos em src/models/post.js:8-13
+  DB_HOST: kube-news-db
+  DB_PORT: "5432"
+  DB_DATABASE: kubedevnews
+  DB_SSL_REQUIRE: "false"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-news
+  namespace: helio-stg
+  labels:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: helio-stg
+    app.kubernetes.io/part-of: helio
+    app.kubernetes.io/managed-by: platform
+spec:
+  # 1 réplica: a aplicação roda sequelize.sync({alter: true}) a cada start (src/models/post.js:59)
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kube-news
+      app.kubernetes.io/instance: helio-stg
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kube-news
+        app.kubernetes.io/instance: helio-stg
+        app.kubernetes.io/part-of: helio
+        app.kubernetes.io/managed-by: platform
+    spec:
+      serviceAccountName: kube-news
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: registry.metacortex.io/helio/kube-news:v1.0.0@sha256:f86b40ce1bcbdf297b6236a8212f3e66c8412113aaa8855ba2747c79182734e5
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: kube-news
+          env:
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef: {name: helio-kube-news-db, key: username}
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: helio-kube-news-db, key: password}
+          readinessProbe:            # /ready existe (src/system-life.js:11); não consulta o banco
+            httpGet: {path: /ready, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:             # /health não consulta o banco (src/system-life.js:22)
+            httpGet: {path: /health, port: http}
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:                 # iniciais, sem medição
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-news
+  namespace: helio-stg
+  labels:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: helio-stg
+    app.kubernetes.io/part-of: helio
+    app.kubernetes.io/managed-by: platform
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: kube-news
+    app.kubernetes.io/instance: helio-stg
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

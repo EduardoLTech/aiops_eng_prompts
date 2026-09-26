@@ -1,0 +1,1517 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:42Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "data-fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "618",
+                "uid": "cbc2b6e2-f2a5-4815-9b51-4babe2517812"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:42Z",
+            "message": "waiting for first consumer to be created before binding",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:42Z",
+                "name": "data-fake-shop-postgres-0.18d8f8f4e6d0b091",
+                "namespace": "orion-stg",
+                "resourceVersion": "625",
+                "uid": "a85f4c4a-d656-41f0-be2b-f800e0bd1b22"
+            },
+            "reason": "WaitForFirstConsumer",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 2,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:43Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "data-fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "632",
+                "uid": "cbc2b6e2-f2a5-4815-9b51-4babe2517812"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:51Z",
+            "message": "Waiting for a volume to be created either by the external provisioner 'rancher.io/local-path' or manually by the system administrator. If volume creation is delayed, please verify that the provisioner is running and correctly registered.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:43Z",
+                "name": "data-fake-shop-postgres-0.18d8f8f509d53101",
+                "namespace": "orion-stg",
+                "resourceVersion": "656",
+                "uid": "28bbad8c-011d-44ba-a5c7-657c63fc0df5"
+            },
+            "reason": "ExternalProvisioning",
+            "reportingComponent": "persistentvolume-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "persistentvolume-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:43Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "data-fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "632",
+                "uid": "cbc2b6e2-f2a5-4815-9b51-4babe2517812"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:43Z",
+            "message": "External provisioner is provisioning volume for claim \"orion-stg/data-fake-shop-postgres-0\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:43Z",
+                "name": "data-fake-shop-postgres-0.18d8f8f51fc9ae6c",
+                "namespace": "orion-stg",
+                "resourceVersion": "639",
+                "uid": "0b98799c-87b9-4d85-83db-28c8ab1a725d"
+            },
+            "reason": "Provisioning",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-7dc846544d-v65h8_d7be8091-9c33-477f-983a-716bb18e980b",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-7dc846544d-v65h8_d7be8091-9c33-477f-983a-716bb18e980b"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:54Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "PersistentVolumeClaim",
+                "name": "data-fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "632",
+                "uid": "cbc2b6e2-f2a5-4815-9b51-4babe2517812"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:54Z",
+            "message": "Successfully provisioned volume pvc-cbc2b6e2-f2a5-4815-9b51-4babe2517812",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:54Z",
+                "name": "data-fake-shop-postgres-0.18d8f8f7a8fd38a9",
+                "namespace": "orion-stg",
+                "resourceVersion": "666",
+                "uid": "b2eb2343-c497-45c3-8f39-fa3f1099913d"
+            },
+            "reason": "ProvisioningSucceeded",
+            "reportingComponent": "rancher.io/local-path_local-path-provisioner-7dc846544d-v65h8_d7be8091-9c33-477f-983a-716bb18e980b",
+            "reportingInstance": "",
+            "source": {
+                "component": "rancher.io/local-path_local-path-provisioner-7dc846544d-v65h8_d7be8091-9c33-477f-983a-716bb18e980b"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:42Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "fake-shop-57db54899c-jlm7w",
+                "namespace": "orion-stg",
+                "resourceVersion": "610",
+                "uid": "9fe4ac03-ad32-49a5-99bb-7b4602686724"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:42Z",
+            "message": "Successfully assigned orion-stg/fake-shop-57db54899c-jlm7w to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:42Z",
+                "name": "fake-shop-57db54899c-jlm7w.18d8f8f4d621fc58",
+                "namespace": "orion-stg",
+                "resourceVersion": "615",
+                "uid": "34af8cff-c7f8-4680-804a-66bc2c9fa117"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:48Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "fake-shop-57db54899c-jlm7w",
+                "namespace": "orion-stg",
+                "resourceVersion": "612",
+                "uid": "9fe4ac03-ad32-49a5-99bb-7b4602686724"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:48Z",
+            "message": "Pulling image \"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:48Z",
+                "name": "fake-shop-57db54899c-jlm7w.18d8f8f65fff588e",
+                "namespace": "orion-stg",
+                "resourceVersion": "649",
+                "uid": "2432c1b5-e091-47c0-b225-df6b16155a66"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:31Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "fake-shop-57db54899c-jlm7w",
+                "namespace": "orion-stg",
+                "resourceVersion": "612",
+                "uid": "9fe4ac03-ad32-49a5-99bb-7b4602686724"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:31Z",
+            "message": "Successfully pulled image \"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\" in 42.491s (42.491s including waiting). Image size: 59675359 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:31Z",
+                "name": "fake-shop-57db54899c-jlm7w.18d8f9004374bf72",
+                "namespace": "orion-stg",
+                "resourceVersion": "721",
+                "uid": "09f12576-7690-4d0f-b427-2ec65024b951"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:31Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "fake-shop-57db54899c-jlm7w",
+                "namespace": "orion-stg",
+                "resourceVersion": "612",
+                "uid": "9fe4ac03-ad32-49a5-99bb-7b4602686724"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:31Z",
+            "message": "Created container: web",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:31Z",
+                "name": "fake-shop-57db54899c-jlm7w.18d8f9004dab7419",
+                "namespace": "orion-stg",
+                "resourceVersion": "722",
+                "uid": "094f1a6e-64fd-4f36-953f-3cc66e2e7966"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:32Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{web}",
+                "kind": "Pod",
+                "name": "fake-shop-57db54899c-jlm7w",
+                "namespace": "orion-stg",
+                "resourceVersion": "612",
+                "uid": "9fe4ac03-ad32-49a5-99bb-7b4602686724"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:32Z",
+            "message": "Started container web",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:32Z",
+                "name": "fake-shop-57db54899c-jlm7w.18d8f9009b720ea8",
+                "namespace": "orion-stg",
+                "resourceVersion": "726",
+                "uid": "56cdd9aa-b0c8-4107-bce8-5e23e2805701"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:42Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "fake-shop-57db54899c",
+                "namespace": "orion-stg",
+                "resourceVersion": "606",
+                "uid": "7eab4316-dbe4-4fda-87ec-e107a1439bf8"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:42Z",
+            "message": "Created pod: fake-shop-57db54899c-jlm7w",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:42Z",
+                "name": "fake-shop-57db54899c.18d8f8f4cce4db8b",
+                "namespace": "orion-stg",
+                "resourceVersion": "611",
+                "uid": "dd4b4751-7ec2-4b74-b624-0eeb7637fac7"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:58Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-bm2df",
+                "namespace": "orion-stg",
+                "resourceVersion": "776",
+                "uid": "1df49153-9dd6-42ce-9cc0-123beddcef80"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:58Z",
+            "message": "Successfully assigned orion-stg/fake-shop-migracao-v1-bm2df to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:58Z",
+                "name": "fake-shop-migracao-v1-bm2df.18d8f906797d54e7",
+                "namespace": "orion-stg",
+                "resourceVersion": "780",
+                "uid": "ef2e1cfd-8e9b-40cb-a287-b4c33e12b438"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:58Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-bm2df",
+                "namespace": "orion-stg",
+                "resourceVersion": "778",
+                "uid": "1df49153-9dd6-42ce-9cc0-123beddcef80"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:58Z",
+            "message": "Container image \"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:58Z",
+                "name": "fake-shop-migracao-v1-bm2df.18d8f906aa608388",
+                "namespace": "orion-stg",
+                "resourceVersion": "783",
+                "uid": "8fd41281-2061-4a3d-94ee-5483c7868503"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:58Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-bm2df",
+                "namespace": "orion-stg",
+                "resourceVersion": "778",
+                "uid": "1df49153-9dd6-42ce-9cc0-123beddcef80"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:58Z",
+            "message": "Created container: migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:58Z",
+                "name": "fake-shop-migracao-v1-bm2df.18d8f906aead2c53",
+                "namespace": "orion-stg",
+                "resourceVersion": "785",
+                "uid": "aa5412e1-79f5-404c-b9e2-40a83eaa99a3"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:59Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-bm2df",
+                "namespace": "orion-stg",
+                "resourceVersion": "778",
+                "uid": "1df49153-9dd6-42ce-9cc0-123beddcef80"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:59Z",
+            "message": "Started container migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:59Z",
+                "name": "fake-shop-migracao-v1-bm2df.18d8f906c91714e4",
+                "namespace": "orion-stg",
+                "resourceVersion": "786",
+                "uid": "e205c167-5039-48a7-bfe0-63220468d5bb"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:31:33Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-d4p8t",
+                "namespace": "orion-stg",
+                "resourceVersion": "839",
+                "uid": "9c55c1ac-3626-4f0b-a2b2-bb4ec5083e85"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:31:33Z",
+            "message": "Successfully assigned orion-stg/fake-shop-migracao-v1-d4p8t to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:31:33Z",
+                "name": "fake-shop-migracao-v1-d4p8t.18d8f90e9e1cc5ae",
+                "namespace": "orion-stg",
+                "resourceVersion": "843",
+                "uid": "a602d65a-7730-4145-abfe-932ab680df14"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:31:33Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-d4p8t",
+                "namespace": "orion-stg",
+                "resourceVersion": "842",
+                "uid": "9c55c1ac-3626-4f0b-a2b2-bb4ec5083e85"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:31:33Z",
+            "message": "Container image \"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:31:33Z",
+                "name": "fake-shop-migracao-v1-d4p8t.18d8f90ecaf992d4",
+                "namespace": "orion-stg",
+                "resourceVersion": "845",
+                "uid": "da7d1977-665a-48d6-8423-2bf338a168d9"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:31:33Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-d4p8t",
+                "namespace": "orion-stg",
+                "resourceVersion": "842",
+                "uid": "9c55c1ac-3626-4f0b-a2b2-bb4ec5083e85"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:31:33Z",
+            "message": "Created container: migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:31:33Z",
+                "name": "fake-shop-migracao-v1-d4p8t.18d8f90ece8fe5c6",
+                "namespace": "orion-stg",
+                "resourceVersion": "846",
+                "uid": "07520568-e9b0-4cca-8684-36a7f87b1a6f"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:31:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-d4p8t",
+                "namespace": "orion-stg",
+                "resourceVersion": "842",
+                "uid": "9c55c1ac-3626-4f0b-a2b2-bb4ec5083e85"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:31:34Z",
+            "message": "Started container migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:31:34Z",
+                "name": "fake-shop-migracao-v1-d4p8t.18d8f90ee255ac62",
+                "namespace": "orion-stg",
+                "resourceVersion": "847",
+                "uid": "35445a9c-51c5-4943-8611-aca6d2d1f6fd"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-h9jcq",
+                "namespace": "orion-stg",
+                "resourceVersion": "1172",
+                "uid": "bfce024a-03f3-4759-820f-253fae30ab5b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:00Z",
+            "message": "Successfully assigned orion-stg/fake-shop-migracao-v1-h9jcq to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:00Z",
+                "name": "fake-shop-migracao-v1-h9jcq.18d8f930e02c0d89",
+                "namespace": "orion-stg",
+                "resourceVersion": "1176",
+                "uid": "fb7cccf0-171c-4d17-84da-d4e6b79b3de2"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:01Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-h9jcq",
+                "namespace": "orion-stg",
+                "resourceVersion": "1174",
+                "uid": "bfce024a-03f3-4759-820f-253fae30ab5b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:01Z",
+            "message": "Container image \"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:01Z",
+                "name": "fake-shop-migracao-v1-h9jcq.18d8f93119ed9d3e",
+                "namespace": "orion-stg",
+                "resourceVersion": "1181",
+                "uid": "3faec7c9-3974-4428-bc53-cb07f637afdd"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:01Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-h9jcq",
+                "namespace": "orion-stg",
+                "resourceVersion": "1174",
+                "uid": "bfce024a-03f3-4759-820f-253fae30ab5b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:01Z",
+            "message": "Created container: migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:01Z",
+                "name": "fake-shop-migracao-v1-h9jcq.18d8f9311f5960e2",
+                "namespace": "orion-stg",
+                "resourceVersion": "1183",
+                "uid": "5a960a41-e137-403f-81ef-305136840e1a"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:01Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-h9jcq",
+                "namespace": "orion-stg",
+                "resourceVersion": "1174",
+                "uid": "bfce024a-03f3-4759-820f-253fae30ab5b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:01Z",
+            "message": "Started container migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:01Z",
+                "name": "fake-shop-migracao-v1-h9jcq.18d8f93135b1721b",
+                "namespace": "orion-stg",
+                "resourceVersion": "1185",
+                "uid": "0e7f1e7d-0380-4342-b6e9-cadea06d5a44"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:27Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-ld4tw",
+                "namespace": "orion-stg",
+                "resourceVersion": "934",
+                "uid": "69fe8695-97e2-4dce-9c2a-f080f89bbfb2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:27Z",
+            "message": "Successfully assigned orion-stg/fake-shop-migracao-v1-ld4tw to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:27Z",
+                "name": "fake-shop-migracao-v1-ld4tw.18d8f91b3191b634",
+                "namespace": "orion-stg",
+                "resourceVersion": "938",
+                "uid": "9b26fd63-e00f-438b-8887-1220fed20426"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-ld4tw",
+                "namespace": "orion-stg",
+                "resourceVersion": "936",
+                "uid": "69fe8695-97e2-4dce-9c2a-f080f89bbfb2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:28Z",
+            "message": "Container image \"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:28Z",
+                "name": "fake-shop-migracao-v1-ld4tw.18d8f91b6c2cf923",
+                "namespace": "orion-stg",
+                "resourceVersion": "941",
+                "uid": "a23660d3-7744-440a-a706-729255d2e71e"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-ld4tw",
+                "namespace": "orion-stg",
+                "resourceVersion": "936",
+                "uid": "69fe8695-97e2-4dce-9c2a-f080f89bbfb2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:28Z",
+            "message": "Created container: migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:28Z",
+                "name": "fake-shop-migracao-v1-ld4tw.18d8f91b6fa20bfb",
+                "namespace": "orion-stg",
+                "resourceVersion": "942",
+                "uid": "89872567-90e1-438e-983f-45409c209ddd"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:28Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-ld4tw",
+                "namespace": "orion-stg",
+                "resourceVersion": "936",
+                "uid": "69fe8695-97e2-4dce-9c2a-f080f89bbfb2"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:28Z",
+            "message": "Started container migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:28Z",
+                "name": "fake-shop-migracao-v1-ld4tw.18d8f91b85128d8b",
+                "namespace": "orion-stg",
+                "resourceVersion": "944",
+                "uid": "1fa09382-8a38-4cb8-aaaf-e0b227b6ddc2"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:43Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-t24pl",
+                "namespace": "orion-stg",
+                "resourceVersion": "626",
+                "uid": "ffa3b3c3-9784-4881-be14-5533ce409472"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:43Z",
+            "message": "Successfully assigned orion-stg/fake-shop-migracao-v1-t24pl to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:43Z",
+                "name": "fake-shop-migracao-v1-t24pl.18d8f8f5081626a5",
+                "namespace": "orion-stg",
+                "resourceVersion": "635",
+                "uid": "abdee767-7d40-4cef-bfa0-d1f587112479"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:49Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-t24pl",
+                "namespace": "orion-stg",
+                "resourceVersion": "631",
+                "uid": "ffa3b3c3-9784-4881-be14-5533ce409472"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:49Z",
+            "message": "Pulling image \"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:49Z",
+                "name": "fake-shop-migracao-v1-t24pl.18d8f8f666fc7541",
+                "namespace": "orion-stg",
+                "resourceVersion": "650",
+                "uid": "ad810b04-c022-4c9e-8cb2-2324691ac481"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:33Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-t24pl",
+                "namespace": "orion-stg",
+                "resourceVersion": "631",
+                "uid": "ffa3b3c3-9784-4881-be14-5533ce409472"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:33Z",
+            "message": "Successfully pulled image \"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\" in 2.474s (44.849s including waiting). Image size: 59675359 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:33Z",
+                "name": "fake-shop-migracao-v1-t24pl.18d8f900d6f4c232",
+                "namespace": "orion-stg",
+                "resourceVersion": "733",
+                "uid": "6a653008-dce4-4f65-a436-5e953fab0e8c"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:33Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-t24pl",
+                "namespace": "orion-stg",
+                "resourceVersion": "631",
+                "uid": "ffa3b3c3-9784-4881-be14-5533ce409472"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:33Z",
+            "message": "Created container: migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:33Z",
+                "name": "fake-shop-migracao-v1-t24pl.18d8f900dd045826",
+                "namespace": "orion-stg",
+                "resourceVersion": "734",
+                "uid": "7caaaa53-5611-49db-9e1a-ced7693e2daf"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:34Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{migracao}",
+                "kind": "Pod",
+                "name": "fake-shop-migracao-v1-t24pl",
+                "namespace": "orion-stg",
+                "resourceVersion": "631",
+                "uid": "ffa3b3c3-9784-4881-be14-5533ce409472"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:34Z",
+            "message": "Started container migracao",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:34Z",
+                "name": "fake-shop-migracao-v1-t24pl.18d8f900fbb40541",
+                "namespace": "orion-stg",
+                "resourceVersion": "737",
+                "uid": "0bfaa662-da3a-4493-92f1-04df65199710"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:43Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "fake-shop-migracao-v1",
+                "namespace": "orion-stg",
+                "resourceVersion": "614",
+                "uid": "cb947dc4-106d-4d0b-b777-2ebac4506440"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:43Z",
+            "message": "Created pod: fake-shop-migracao-v1-t24pl",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:43Z",
+                "name": "fake-shop-migracao-v1.18d8f8f50118a415",
+                "namespace": "orion-stg",
+                "resourceVersion": "630",
+                "uid": "27301693-f321-4730-a333-6e5765a7cf1e"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:58Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "fake-shop-migracao-v1",
+                "namespace": "orion-stg",
+                "resourceVersion": "767",
+                "uid": "cb947dc4-106d-4d0b-b777-2ebac4506440"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:58Z",
+            "message": "Created pod: fake-shop-migracao-v1-bm2df",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:58Z",
+                "name": "fake-shop-migracao-v1.18d8f906775afe1b",
+                "namespace": "orion-stg",
+                "resourceVersion": "777",
+                "uid": "8274fe9f-b6c3-4741-94ec-8b7bb841e526"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:31:33Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "fake-shop-migracao-v1",
+                "namespace": "orion-stg",
+                "resourceVersion": "815",
+                "uid": "cb947dc4-106d-4d0b-b777-2ebac4506440"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:31:33Z",
+            "message": "Created pod: fake-shop-migracao-v1-d4p8t",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:31:33Z",
+                "name": "fake-shop-migracao-v1.18d8f90e9cb71378",
+                "namespace": "orion-stg",
+                "resourceVersion": "840",
+                "uid": "08a0e1e2-bde1-47a3-ba13-d718a496dbb8"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:27Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "fake-shop-migracao-v1",
+                "namespace": "orion-stg",
+                "resourceVersion": "876",
+                "uid": "cb947dc4-106d-4d0b-b777-2ebac4506440"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:27Z",
+            "message": "Created pod: fake-shop-migracao-v1-ld4tw",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:27Z",
+                "name": "fake-shop-migracao-v1.18d8f91b2fc144db",
+                "namespace": "orion-stg",
+                "resourceVersion": "935",
+                "uid": "64c3894b-cec2-47b7-bd4a-fe401d7f45ea"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:00Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "fake-shop-migracao-v1",
+                "namespace": "orion-stg",
+                "resourceVersion": "977",
+                "uid": "cb947dc4-106d-4d0b-b777-2ebac4506440"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:00Z",
+            "message": "Created pod: fake-shop-migracao-v1-h9jcq",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:00Z",
+                "name": "fake-shop-migracao-v1.18d8f930dd4818bb",
+                "namespace": "orion-stg",
+                "resourceVersion": "1173",
+                "uid": "530ce408-ae15-4a33-8d92-56e90f6153d2"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:34:09Z",
+            "involvedObject": {
+                "apiVersion": "batch/v1",
+                "kind": "Job",
+                "name": "fake-shop-migracao-v1",
+                "namespace": "orion-stg",
+                "resourceVersion": "1207",
+                "uid": "cb947dc4-106d-4d0b-b777-2ebac4506440"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:34:09Z",
+            "message": "Job completed",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:34:09Z",
+                "name": "fake-shop-migracao-v1.18d8f932f11779a5",
+                "namespace": "orion-stg",
+                "resourceVersion": "1210",
+                "uid": "0c021139-7db1-4ba4-a87a-d72228ab58b2"
+            },
+            "reason": "Completed",
+            "reportingComponent": "job-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "job-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:55Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "622",
+                "uid": "8375934f-e7a9-4d5c-ab3e-4c7daae08591"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:55Z",
+            "message": "Successfully assigned orion-stg/fake-shop-postgres-0 to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:55Z",
+                "name": "fake-shop-postgres-0.18d8f8f7dae9b403",
+                "namespace": "orion-stg",
+                "resourceVersion": "673",
+                "uid": "d7faf4fd-9a72-46ca-8c70-77a74af9e6f0"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:55Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "672",
+                "uid": "8375934f-e7a9-4d5c-ab3e-4c7daae08591"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:55Z",
+            "message": "Unable to attach or mount volumes: unmounted volumes=[data run tmp], unattached volumes=[], failed to process volumes=[data]: error processing PVC orion-stg/data-fake-shop-postgres-0: failed to fetch PVC from API server: persistentvolumeclaims \"data-fake-shop-postgres-0\" is forbidden: User \"system:node:metacortex-lab-control-plane\" cannot get resource \"persistentvolumeclaims\" in API group \"\" in the namespace \"orion-stg\": no relationship found between node 'metacortex-lab-control-plane' and this object",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:55Z",
+                "name": "fake-shop-postgres-0.18d8f8f7e4691448",
+                "namespace": "orion-stg",
+                "resourceVersion": "674",
+                "uid": "7fa01d7b-a947-4bb8-961b-3b2f79d3c082"
+            },
+            "reason": "FailedMount",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:30:13Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "672",
+                "uid": "8375934f-e7a9-4d5c-ab3e-4c7daae08591"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:30:13Z",
+            "message": "Pulling image \"docker.io/library/postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:30:13Z",
+                "name": "fake-shop-postgres-0.18d8f8fc2f283985",
+                "namespace": "orion-stg",
+                "resourceVersion": "699",
+                "uid": "4dfd2117-8c6c-4502-9dd3-933b1b97b6c0"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "672",
+                "uid": "8375934f-e7a9-4d5c-ab3e-4c7daae08591"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:23Z",
+            "message": "Successfully pulled image \"docker.io/library/postgres:17@sha256:d74eeac9a635390a49bc21bd49fccd973de707e2a53a76ac49b552b8712ec46f\" in 1m49.2s (2m9.204s including waiting). Image size: 161346986 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:23Z",
+                "name": "fake-shop-postgres-0.18d8f91a41f0b59e",
+                "namespace": "orion-stg",
+                "resourceVersion": "920",
+                "uid": "641ec88f-427a-4f14-b092-7a47383e62fd"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "672",
+                "uid": "8375934f-e7a9-4d5c-ab3e-4c7daae08591"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:23Z",
+            "message": "Created container: postgres",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:23Z",
+                "name": "fake-shop-postgres-0.18d8f91a45f722ed",
+                "namespace": "orion-stg",
+                "resourceVersion": "921",
+                "uid": "a5fe6734-522f-4c77-aa56-7cd4879e295c"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:23Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "672",
+                "uid": "8375934f-e7a9-4d5c-ab3e-4c7daae08591"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:23Z",
+            "message": "Started container postgres",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:23Z",
+                "name": "fake-shop-postgres-0.18d8f91a6d3de0eb",
+                "namespace": "orion-stg",
+                "resourceVersion": "923",
+                "uid": "fa7de642-6979-47f5-95e1-b35042efdbdf"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:32:25Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{postgres}",
+                "kind": "Pod",
+                "name": "fake-shop-postgres-0",
+                "namespace": "orion-stg",
+                "resourceVersion": "672",
+                "uid": "8375934f-e7a9-4d5c-ab3e-4c7daae08591"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:32:26Z",
+            "message": "Readiness probe failed: 127.0.0.1:5432 - no response\n",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:32:25Z",
+                "name": "fake-shop-postgres-0.18d8f91ac2cf2d80",
+                "namespace": "orion-stg",
+                "resourceVersion": "931",
+                "uid": "277e45ad-aee6-4f7e-a946-a9b82c044013"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:42Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "fake-shop-postgres",
+                "namespace": "orion-stg",
+                "resourceVersion": "607",
+                "uid": "58962a96-87e4-4e0e-8620-70576e4ac9bc"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:42Z",
+            "message": "create Claim data-fake-shop-postgres-0 Pod fake-shop-postgres-0 in StatefulSet fake-shop-postgres success",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:42Z",
+                "name": "fake-shop-postgres.18d8f8f4e66f38e3",
+                "namespace": "orion-stg",
+                "resourceVersion": "620",
+                "uid": "64141fc0-1920-48ac-8524-e7449ef0c8d1"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:42Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "StatefulSet",
+                "name": "fake-shop-postgres",
+                "namespace": "orion-stg",
+                "resourceVersion": "607",
+                "uid": "58962a96-87e4-4e0e-8620-70576e4ac9bc"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:42Z",
+            "message": "create Pod fake-shop-postgres-0 in StatefulSet fake-shop-postgres successful",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:42Z",
+                "name": "fake-shop-postgres.18d8f8f4f7b5423e",
+                "namespace": "orion-stg",
+                "resourceVersion": "624",
+                "uid": "491abd93-e75f-49c1-9fa3-fa7ed7e3507f"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "statefulset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "statefulset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:29:42Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "fake-shop",
+                "namespace": "orion-stg",
+                "resourceVersion": "604",
+                "uid": "67c13c0d-6adb-4e5d-9c43-90ae7f2e43af"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:29:42Z",
+            "message": "Scaled up replica set fake-shop-57db54899c from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:29:42Z",
+                "name": "fake-shop.18d8f8f4c5e53593",
+                "namespace": "orion-stg",
+                "resourceVersion": "608",
+                "uid": "772fad69-2b82-4af5-8606-c8f20957f298"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

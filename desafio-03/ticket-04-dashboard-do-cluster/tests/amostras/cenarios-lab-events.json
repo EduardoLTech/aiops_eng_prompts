@@ -1,0 +1,1202 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "action": "Observar",
+            "apiVersion": "v1",
+            "eventTime": "2026-09-26T20:10:00.000000Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "kind": "Pod",
+                "name": "nunca-pronto",
+                "namespace": "cenarios-lab"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "evento emitido pela API nova, com serie",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"action\":\"Observar\",\"apiVersion\":\"events.k8s.io/v1\",\"eventTime\":\"2026-09-26T20:10:00.000000Z\",\"kind\":\"Event\",\"metadata\":{\"annotations\":{},\"name\":\"evento-api-nova\",\"namespace\":\"cenarios-lab\"},\"note\":\"evento emitido pela API nova, com serie\",\"reason\":\"SerieDeRepeticoes\",\"regarding\":{\"kind\":\"Pod\",\"name\":\"nunca-pronto\",\"namespace\":\"cenarios-lab\"},\"reportingController\":\"laboratorio/evento\",\"reportingInstance\":\"laboratorio-1\",\"series\":{\"count\":4,\"lastObservedTime\":\"2026-09-26T20:30:00.000000Z\"},\"type\":\"Normal\"}\n"
+                },
+                "creationTimestamp": "2026-09-26T20:42:26Z",
+                "name": "evento-api-nova",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2096",
+                "uid": "669a675b-9352-4d15-9540-3d192ffe400d"
+            },
+            "reason": "SerieDeRepeticoes",
+            "reportingComponent": "laboratorio/evento",
+            "reportingInstance": "laboratorio-1",
+            "series": {
+                "count": 4,
+                "lastObservedTime": "2026-09-26T20:30:00.000000Z"
+            },
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:00:00Z",
+            "involvedObject": {
+                "kind": "Pod",
+                "name": "\u003cscript\u003ealert(3)\u003c/script\u003e",
+                "namespace": "cenarios-lab"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:05:00Z",
+            "message": "\u003cscript\u003ealert(4)\u003c/script\u003e \u001b[2Kapagou ‮oiverni",
+            "metadata": {
+                "annotations": {
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"count\":3,\"firstTimestamp\":\"2026-09-26T20:00:00Z\",\"involvedObject\":{\"kind\":\"Pod\",\"name\":\"\\u003cscript\\u003ealert(3)\\u003c/script\\u003e\",\"namespace\":\"cenarios-lab\"},\"kind\":\"Event\",\"lastTimestamp\":\"2026-09-26T20:05:00Z\",\"message\":\"\\u003cscript\\u003ealert(4)\\u003c/script\\u003e \\u001b[2Kapagou ‮oiverni\",\"metadata\":{\"annotations\":{},\"name\":\"evento-hostil\",\"namespace\":\"cenarios-lab\"},\"reason\":\"Hostil\\u003cb\\u003e\",\"source\":{\"component\":\"laboratorio\"},\"type\":\"Warning\"}\n"
+                },
+                "creationTimestamp": "2026-09-26T20:41:40Z",
+                "name": "evento-hostil",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1987",
+                "uid": "d531b50d-a53d-491c-b41b-3bb9ba207ce6"
+            },
+            "reason": "Hostil\u003cb\u003e",
+            "reportingComponent": "",
+            "reportingInstance": "",
+            "source": {
+                "component": "laboratorio"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:33Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1737",
+                "uid": "42d43e41-91fb-456f-a994-f1b170122c89"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:33Z",
+            "message": "Successfully assigned cenarios-lab/imagem-inexistente-7d6bd7b4cd-q7f47 to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:33Z",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47.18d8f98c7f4560e7",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1744",
+                "uid": "9dadb9b6-164c-4687-90e7-1e157abd9aa8"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1742",
+                "uid": "42d43e41-91fb-456f-a994-f1b170122c89"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:42:06Z",
+            "message": "Pulling image \"registry.invalid/nao-existe:1\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:35Z",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47.18d8f98ccd6bb439",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2054",
+                "uid": "2d931df4-1ad2-4c29-80a5-ff2351a42ea5"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1742",
+                "uid": "42d43e41-91fb-456f-a994-f1b170122c89"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:42:06Z",
+            "message": "Failed to pull image \"registry.invalid/nao-existe:1\": failed to pull and unpack image \"registry.invalid/nao-existe:1\": failed to resolve reference \"registry.invalid/nao-existe:1\": failed to do request: Head \"https://registry.invalid/v2/nao-existe/manifests/1\": dial tcp: lookup registry.invalid on 192.168.65.254:53: no such host",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:35Z",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47.18d8f98cd31f3028",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2055",
+                "uid": "cff9f3d3-ea2d-42e6-a343-ba4976f2cd85"
+            },
+            "reason": "Failed",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:35Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1742",
+                "uid": "42d43e41-91fb-456f-a994-f1b170122c89"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:42:06Z",
+            "message": "Error: ErrImagePull",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:35Z",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47.18d8f98cd322fcf1",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2056",
+                "uid": "e8ba4e06-583c-4c08-802b-f6e70fb68d95"
+            },
+            "reason": "Failed",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 6,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:36Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1742",
+                "uid": "42d43e41-91fb-456f-a994-f1b170122c89"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:42:19Z",
+            "message": "Back-off pulling image \"registry.invalid/nao-existe:1\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:36Z",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47.18d8f98d0cab031d",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2080",
+                "uid": "7489c966-a185-440a-830a-c0192b263012"
+            },
+            "reason": "BackOff",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 6,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:36Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1742",
+                "uid": "42d43e41-91fb-456f-a994-f1b170122c89"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:42:19Z",
+            "message": "Error: ImagePullBackOff",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:36Z",
+                "name": "imagem-inexistente-7d6bd7b4cd-q7f47.18d8f98d0cab41bf",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2082",
+                "uid": "b94db5f8-eba2-435e-8944-166577acac77"
+            },
+            "reason": "Failed",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:33Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "imagem-inexistente-7d6bd7b4cd",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1734",
+                "uid": "3d230198-1025-44b5-a8d6-a6d37be2c0c7"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:33Z",
+            "message": "Created pod: imagem-inexistente-7d6bd7b4cd-q7f47",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:33Z",
+                "name": "imagem-inexistente-7d6bd7b4cd.18d8f98c7cac41a9",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1739",
+                "uid": "ee470f68-d078-4417-9a80-7dfd14275a67"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:33Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "imagem-inexistente",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1733",
+                "uid": "5b214e38-df56-448f-8943-e83a13a1c7d4"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:33Z",
+            "message": "Scaled up replica set imagem-inexistente-7d6bd7b4cd from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:33Z",
+                "name": "imagem-inexistente.18d8f98c7a1d3119",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1736",
+                "uid": "77cdc6e6-4106-419e-910b-853dab1e5769"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "memoria-estourada-9896d665d-9c446",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1795",
+                "uid": "5681f157-9e59-49ec-9041-9d047f0a8842"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Successfully assigned cenarios-lab/memoria-estourada-9896d665d-9c446 to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "memoria-estourada-9896d665d-9c446.18d8f990ecfb6cb3",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1802",
+                "uid": "9d60f63b-556f-40ef-aaa6-42ac0fb4f4a9"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:53Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "memoria-estourada-9896d665d-9c446",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1799",
+                "uid": "5681f157-9e59-49ec-9041-9d047f0a8842"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:53Z",
+            "message": "Pulling image \"busybox:1.37\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:53Z",
+                "name": "memoria-estourada-9896d665d-9c446.18d8f99135c95fcc",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1839",
+                "uid": "c8bd348f-c247-4b69-bdfe-b6a01da2995b"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "memoria-estourada-9896d665d-9c446",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1799",
+                "uid": "5681f157-9e59-49ec-9041-9d047f0a8842"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:07Z",
+            "message": "Successfully pulled image \"busybox:1.37\" in 2.405s (13.925s including waiting). Image size: 2222118 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:07Z",
+                "name": "memoria-estourada-9896d665d-9c446.18d8f994738b9834",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1867",
+                "uid": "0f09d6d9-e76b-4ac0-972f-2caa6099609f"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "memoria-estourada-9896d665d-9c446",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1799",
+                "uid": "5681f157-9e59-49ec-9041-9d047f0a8842"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:55Z",
+            "message": "Created container: app",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:07Z",
+                "name": "memoria-estourada-9896d665d-9c446.18d8f9947606f568",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2021",
+                "uid": "6d9dc9ca-ca90-4685-85f1-1ce36d97d7ff"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:08Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "memoria-estourada-9896d665d-9c446",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1799",
+                "uid": "5681f157-9e59-49ec-9041-9d047f0a8842"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:55Z",
+            "message": "Started container app",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:08Z",
+                "name": "memoria-estourada-9896d665d-9c446.18d8f9947efaa539",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2023",
+                "uid": "eb707733-5a99-41b1-93b4-754610ef4030"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:12Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "memoria-estourada-9896d665d-9c446",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1799",
+                "uid": "5681f157-9e59-49ec-9041-9d047f0a8842"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:55Z",
+            "message": "Container image \"busybox:1.37\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:12Z",
+                "name": "memoria-estourada-9896d665d-9c446.18d8f99575ff70c5",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2019",
+                "uid": "c5d9f218-a79d-44f3-9cb1-8c89ce7d0ca4"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 6,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:16Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "memoria-estourada-9896d665d-9c446",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1799",
+                "uid": "5681f157-9e59-49ec-9041-9d047f0a8842"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:42:22Z",
+            "message": "Back-off restarting failed container app in pod memoria-estourada-9896d665d-9c446_cenarios-lab(5681f157-9e59-49ec-9041-9d047f0a8842)",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:16Z",
+                "name": "memoria-estourada-9896d665d-9c446.18d8f99665b7c138",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2089",
+                "uid": "32c011db-21d0-43b0-bb21-c8b4dfeb27b9"
+            },
+            "reason": "BackOff",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "memoria-estourada-9896d665d",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1789",
+                "uid": "e389405e-4e2b-4355-af6c-052ff87f0223"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Created pod: memoria-estourada-9896d665d-9c446",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "memoria-estourada-9896d665d.18d8f990ec1f04aa",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1800",
+                "uid": "c36c2c48-4a1f-428c-8ae7-d9ad5a5d8772"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "memoria-estourada",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1784",
+                "uid": "72297642-8104-4187-a25a-f3cd8b095872"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Scaled up replica set memoria-estourada-9896d665d from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "memoria-estourada.18d8f990eafeee9b",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1791",
+                "uid": "affd4663-85f1-49d4-ba0b-52146e93b988"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "nao-agendavel",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1798",
+                "uid": "aee63d8e-02d2-42d2-8ce2-7edc881a73e4"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "0/1 nodes are available: 1 Insufficient cpu. preemption: 0/1 nodes are available: 1 No preemption victims found for incoming pod.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "nao-agendavel.18d8f990ee05e595",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1806",
+                "uid": "32d7e11a-53b5-4a37-8034-173d2c0afc18"
+            },
+            "reason": "FailedScheduling",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "nunca-pronto-549dbb65f5-lkjrd",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1812",
+                "uid": "9bfc6f26-7ba3-4a00-9841-2c7452897420"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Successfully assigned cenarios-lab/nunca-pronto-549dbb65f5-lkjrd to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "nunca-pronto-549dbb65f5-lkjrd.18d8f990f28e71df",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1819",
+                "uid": "70a7045e-2b4c-4482-9bec-5fdc2e0ce509"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:54Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "nunca-pronto-549dbb65f5-lkjrd",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1815",
+                "uid": "9bfc6f26-7ba3-4a00-9841-2c7452897420"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:54Z",
+            "message": "Pulling image \"busybox:1.37\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:54Z",
+                "name": "nunca-pronto-549dbb65f5-lkjrd.18d8f9913c832dab",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1840",
+                "uid": "d562933b-65bd-4bcf-a0c6-9f6356ec41d2"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:09Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "nunca-pronto-549dbb65f5-lkjrd",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1815",
+                "uid": "9bfc6f26-7ba3-4a00-9841-2c7452897420"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:09Z",
+            "message": "Successfully pulled image \"busybox:1.37\" in 1.314s (15.126s including waiting). Image size: 2222118 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:09Z",
+                "name": "nunca-pronto-549dbb65f5-lkjrd.18d8f994c1de9266",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1881",
+                "uid": "42cc2963-2c9b-43aa-b1ea-19b09254253b"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:09Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "nunca-pronto-549dbb65f5-lkjrd",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1815",
+                "uid": "9bfc6f26-7ba3-4a00-9841-2c7452897420"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:09Z",
+            "message": "Created container: app",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:09Z",
+                "name": "nunca-pronto-549dbb65f5-lkjrd.18d8f994c3965327",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1885",
+                "uid": "cfc45fdd-e132-450b-b378-a7e0a875d37c"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:09Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "nunca-pronto-549dbb65f5-lkjrd",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1815",
+                "uid": "9bfc6f26-7ba3-4a00-9841-2c7452897420"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:09Z",
+            "message": "Started container app",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:09Z",
+                "name": "nunca-pronto-549dbb65f5-lkjrd.18d8f994cb310ce6",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1886",
+                "uid": "976f18e2-1f5b-4c9c-bca4-61bb7c07a2d4"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 17,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "nunca-pronto-549dbb65f5-lkjrd",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1815",
+                "uid": "9bfc6f26-7ba3-4a00-9841-2c7452897420"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:42:22Z",
+            "message": "Readiness probe failed: ",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:10Z",
+                "name": "nunca-pronto-549dbb65f5-lkjrd.18d8f99500762da9",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2088",
+                "uid": "b0ff5f4b-f2eb-4092-b485-e3570c2ae44e"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "nunca-pronto-549dbb65f5",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1809",
+                "uid": "b60ad9b0-2625-45b0-9fdc-a29d7f9e7b1e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Created pod: nunca-pronto-549dbb65f5-lkjrd",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "nunca-pronto-549dbb65f5.18d8f990f1de0377",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1818",
+                "uid": "3a61491a-58c8-4b0c-ac83-1479824c2181"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "nunca-pronto",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1807",
+                "uid": "36a3c942-56b0-4cfb-b25d-303445df2aa0"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Scaled up replica set nunca-pronto-549dbb65f5 from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "nunca-pronto.18d8f990f10e5690",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1811",
+                "uid": "2c8a5721-e159-4203-8fd0-303788c2c313"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "processo-que-sai-6c4564994c-fhvkz",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1783",
+                "uid": "c40b93e3-78b0-4db0-ae8b-c139b2860beb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Successfully assigned cenarios-lab/processo-que-sai-6c4564994c-fhvkz to metacortex-lab-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "processo-que-sai-6c4564994c-fhvkz.18d8f990ea488bdb",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1790",
+                "uid": "b00f247c-99af-44a0-8dd8-3925ccfa4c9d"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "",
+            "source": {
+                "component": "default-scheduler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:53Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "processo-que-sai-6c4564994c-fhvkz",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1786",
+                "uid": "c40b93e3-78b0-4db0-ae8b-c139b2860beb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:53Z",
+            "message": "Pulling image \"busybox:1.37\"",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:53Z",
+                "name": "processo-que-sai-6c4564994c-fhvkz.18d8f9912e49b0b9",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1838",
+                "uid": "a7172323-9fe9-431b-9155-52cf67fa099b"
+            },
+            "reason": "Pulling",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "processo-que-sai-6c4564994c-fhvkz",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1786",
+                "uid": "c40b93e3-78b0-4db0-ae8b-c139b2860beb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:05Z",
+            "message": "Successfully pulled image \"busybox:1.37\" in 11.646s (11.646s including waiting). Image size: 2222118 bytes.",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:05Z",
+                "name": "processo-que-sai-6c4564994c-fhvkz.18d8f993e43057e5",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1858",
+                "uid": "e953c4a7-703c-4ffe-8de4-0536572d79b1"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "processo-que-sai-6c4564994c-fhvkz",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1786",
+                "uid": "c40b93e3-78b0-4db0-ae8b-c139b2860beb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:55Z",
+            "message": "Created container: app",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:05Z",
+                "name": "processo-que-sai-6c4564994c-fhvkz.18d8f993e6b3c2a7",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2020",
+                "uid": "5f03729c-eadc-4a18-9514-475d50a81c9f"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 4,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "processo-que-sai-6c4564994c-fhvkz",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1786",
+                "uid": "c40b93e3-78b0-4db0-ae8b-c139b2860beb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:55Z",
+            "message": "Started container app",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:05Z",
+                "name": "processo-que-sai-6c4564994c-fhvkz.18d8f993f2ec747a",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2022",
+                "uid": "0251e669-658c-4edf-b255-36818131c356"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:08Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "processo-que-sai-6c4564994c-fhvkz",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1786",
+                "uid": "c40b93e3-78b0-4db0-ae8b-c139b2860beb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:41:55Z",
+            "message": "Container image \"busybox:1.37\" already present on machine",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:08Z",
+                "name": "processo-que-sai-6c4564994c-fhvkz.18d8f994865c3827",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2018",
+                "uid": "68e77249-daee-45fd-a999-b9352b583040"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 6,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:41:11Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{app}",
+                "kind": "Pod",
+                "name": "processo-que-sai-6c4564994c-fhvkz",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1786",
+                "uid": "c40b93e3-78b0-4db0-ae8b-c139b2860beb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:42:26Z",
+            "message": "Back-off restarting failed container app in pod processo-que-sai-6c4564994c-fhvkz_cenarios-lab(c40b93e3-78b0-4db0-ae8b-c139b2860beb)",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:41:11Z",
+                "name": "processo-que-sai-6c4564994c-fhvkz.18d8f9953a3376ec",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "2095",
+                "uid": "1dc271d4-f26e-4987-88b6-706d852ca85b"
+            },
+            "reason": "BackOff",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "metacortex-lab-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "metacortex-lab-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "processo-que-sai-6c4564994c",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1781",
+                "uid": "10ce39fc-6203-444c-9e3b-fdb8cec4d4bf"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Created pod: processo-que-sai-6c4564994c-fhvkz",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "processo-que-sai-6c4564994c.18d8f990e9a8c15e",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1787",
+                "uid": "8d3ba4f1-2f48-4d7f-8d15-20022921a63b"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-09-26T20:40:52Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "processo-que-sai",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1780",
+                "uid": "cd88f121-7336-41e7-9082-2cbf8ee944e9"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-09-26T20:40:52Z",
+            "message": "Scaled up replica set processo-que-sai-6c4564994c from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-09-26T20:40:52Z",
+                "name": "processo-que-sai.18d8f990e8f80326",
+                "namespace": "cenarios-lab",
+                "resourceVersion": "1782",
+                "uid": "97343d0c-6809-4461-a368-8c714c3b98b8"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}

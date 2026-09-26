@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retrato — ../secrets</title>
+  <link rel="stylesheet" href="/static/tela.css">
+  <script src="/static/tela.js" defer=""></script>
+</head>
+<body data-namespace="../secrets">
+  <header class="cabecalho">
+    <div class="destino">
+      <span class="rotulo">contexto</span> <strong>lab-restrito</strong>
+      <span class="rotulo">cluster</span> <strong>https://127.0.0.1:53479</strong>
+      <span class="rotulo">namespace</span> <strong>../secrets</strong>
+      <span class="selo">somente leitura</span>
+    </div>
+    
+    <form class="controles" method="get" action="/">
+      
+      <label>namespace
+        <input type="text" name="ns" value="../secrets" maxlength="63" autocomplete="off" spellcheck="false" style="">
+      </label>
+      <button type="submit" id="abrir-namespace">abrir</button>
+      <span class="aviso-namespaces">A lista de namespaces não está disponível para esta credencial (namespace inválido: nada foi consultado): digite o nome.</span>
+      
+      <label>buscar por nome
+        <input type="search" name="busca" id="busca" value="" autocomplete="off" spellcheck="false" style="">
+      </label>
+      <button type="button" id="atualizar-agora">atualizar agora</button>
+    </form>
+  </header>
+  <main id="painel">
+  
+  <p class="alerta">nome de namespace inválido: até 63 caracteres, minúsculas, dígitos e hífen, começando e terminando em letra ou dígito</p>
+  
+</main>
+
+</body></html>

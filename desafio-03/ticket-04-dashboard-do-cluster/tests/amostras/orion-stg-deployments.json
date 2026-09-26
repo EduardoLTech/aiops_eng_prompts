@@ -1,0 +1,205 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "apps/v1",
+            "kind": "Deployment",
+            "metadata": {
+                "annotations": {
+                    "deployment.kubernetes.io/revision": "1",
+                    "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/instance\":\"orion-stg\",\"app.kubernetes.io/managed-by\":\"platform\",\"app.kubernetes.io/name\":\"fake-shop\",\"app.kubernetes.io/part-of\":\"orion\"},\"name\":\"fake-shop\",\"namespace\":\"orion-stg\"},\"spec\":{\"replicas\":1,\"selector\":{\"matchLabels\":{\"app.kubernetes.io/instance\":\"orion-stg\",\"app.kubernetes.io/name\":\"fake-shop\"}},\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/instance\":\"orion-stg\",\"app.kubernetes.io/managed-by\":\"platform\",\"app.kubernetes.io/name\":\"fake-shop\",\"app.kubernetes.io/part-of\":\"orion\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"command\":[\"gunicorn\",\"--bind\",\"0.0.0.0:5000\",\"index:app\"],\"env\":[{\"name\":\"DB_USER\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"user\",\"name\":\"orion-fake-shop-db\"}}},{\"name\":\"DB_PASSWORD\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"password\",\"name\":\"orion-fake-shop-db\"}}}],\"envFrom\":[{\"configMapRef\":{\"name\":\"fake-shop\"}}],\"image\":\"docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f\",\"livenessProbe\":{\"httpGet\":{\"path\":\"/metrics\",\"port\":\"http\"},\"initialDelaySeconds\":10,\"periodSeconds\":20,\"timeoutSeconds\":3},\"name\":\"web\",\"ports\":[{\"containerPort\":5000,\"name\":\"http\"}],\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"256Mi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true,\"runAsNonRoot\":true,\"runAsUser\":10001},\"volumeMounts\":[{\"mountPath\":\"/tmp\",\"name\":\"tmp\"},{\"mountPath\":\"/tmp/metrics\",\"name\":\"metrics\"}]}],\"securityContext\":{\"fsGroup\":10001,\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"serviceAccountName\":\"fake-shop\",\"volumes\":[{\"emptyDir\":{},\"name\":\"tmp\"},{\"emptyDir\":{},\"name\":\"metrics\"}]}}}}\n"
+                },
+                "creationTimestamp": "2026-09-26T20:29:41Z",
+                "generation": 1,
+                "labels": {
+                    "app.kubernetes.io/instance": "orion-stg",
+                    "app.kubernetes.io/managed-by": "platform",
+                    "app.kubernetes.io/name": "fake-shop",
+                    "app.kubernetes.io/part-of": "orion"
+                },
+                "name": "fake-shop",
+                "namespace": "orion-stg",
+                "resourceVersion": "732",
+                "uid": "67c13c0d-6adb-4e5d-9c43-90ae7f2e43af"
+            },
+            "spec": {
+                "progressDeadlineSeconds": 600,
+                "replicas": 1,
+                "revisionHistoryLimit": 10,
+                "selector": {
+                    "matchLabels": {
+                        "app.kubernetes.io/instance": "orion-stg",
+                        "app.kubernetes.io/name": "fake-shop"
+                    }
+                },
+                "strategy": {
+                    "rollingUpdate": {
+                        "maxSurge": "25%",
+                        "maxUnavailable": "25%"
+                    },
+                    "type": "RollingUpdate"
+                },
+                "template": {
+                    "metadata": {
+                        "creationTimestamp": null,
+                        "labels": {
+                            "app.kubernetes.io/instance": "orion-stg",
+                            "app.kubernetes.io/managed-by": "platform",
+                            "app.kubernetes.io/name": "fake-shop",
+                            "app.kubernetes.io/part-of": "orion"
+                        }
+                    },
+                    "spec": {
+                        "automountServiceAccountToken": false,
+                        "containers": [
+                            {
+                                "command": [
+                                    "gunicorn",
+                                    "--bind",
+                                    "0.0.0.0:5000",
+                                    "index:app"
+                                ],
+                                "env": [
+                                    {
+                                        "name": "DB_USER",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "user",
+                                                "name": "orion-fake-shop-db"
+                                            }
+                                        }
+                                    },
+                                    {
+                                        "name": "DB_PASSWORD",
+                                        "valueFrom": {
+                                            "secretKeyRef": {
+                                                "key": "password",
+                                                "name": "orion-fake-shop-db"
+                                            }
+                                        }
+                                    }
+                                ],
+                                "envFrom": [
+                                    {
+                                        "configMapRef": {
+                                            "name": "fake-shop"
+                                        }
+                                    }
+                                ],
+                                "image": "docker.io/fabricioveronez/fake-shop:v1@sha256:07db4334f5f2bb330f0f342a81ad203bb21b770b8d7a27c90edb2261fea34e2f",
+                                "imagePullPolicy": "IfNotPresent",
+                                "livenessProbe": {
+                                    "failureThreshold": 3,
+                                    "httpGet": {
+                                        "path": "/metrics",
+                                        "port": "http",
+                                        "scheme": "HTTP"
+                                    },
+                                    "initialDelaySeconds": 10,
+                                    "periodSeconds": 20,
+                                    "successThreshold": 1,
+                                    "timeoutSeconds": 3
+                                },
+                                "name": "web",
+                                "ports": [
+                                    {
+                                        "containerPort": 5000,
+                                        "name": "http",
+                                        "protocol": "TCP"
+                                    }
+                                ],
+                                "resources": {
+                                    "limits": {
+                                        "cpu": "500m",
+                                        "memory": "256Mi"
+                                    },
+                                    "requests": {
+                                        "cpu": "100m",
+                                        "memory": "128Mi"
+                                    }
+                                },
+                                "securityContext": {
+                                    "allowPrivilegeEscalation": false,
+                                    "capabilities": {
+                                        "drop": [
+                                            "ALL"
+                                        ]
+                                    },
+                                    "readOnlyRootFilesystem": true,
+                                    "runAsNonRoot": true,
+                                    "runAsUser": 10001
+                                },
+                                "terminationMessagePath": "/dev/termination-log",
+                                "terminationMessagePolicy": "File",
+                                "volumeMounts": [
+                                    {
+                                        "mountPath": "/tmp",
+                                        "name": "tmp"
+                                    },
+                                    {
+                                        "mountPath": "/tmp/metrics",
+                                        "name": "metrics"
+                                    }
+                                ]
+                            }
+                        ],
+                        "dnsPolicy": "ClusterFirst",
+                        "restartPolicy": "Always",
+                        "schedulerName": "default-scheduler",
+                        "securityContext": {
+                            "fsGroup": 10001,
+                            "runAsGroup": 10001,
+                            "runAsNonRoot": true,
+                            "runAsUser": 10001,
+                            "seccompProfile": {
+                                "type": "RuntimeDefault"
+                            }
+                        },
+                        "serviceAccount": "fake-shop",
+                        "serviceAccountName": "fake-shop",
+                        "terminationGracePeriodSeconds": 30,
+                        "volumes": [
+                            {
+                                "emptyDir": {},
+                                "name": "tmp"
+                            },
+                            {
+                                "emptyDir": {},
+                                "name": "metrics"
+                            }
+                        ]
+                    }
+                }
+            },
+            "status": {
+                "availableReplicas": 1,
+                "conditions": [
+                    {
+                        "lastTransitionTime": "2026-09-26T20:30:33Z",
+                        "lastUpdateTime": "2026-09-26T20:30:33Z",
+                        "message": "Deployment has minimum availability.",
+                        "reason": "MinimumReplicasAvailable",
+                        "status": "True",
+                        "type": "Available"
+                    },
+                    {
+                        "lastTransitionTime": "2026-09-26T20:29:42Z",
+                        "lastUpdateTime": "2026-09-26T20:30:33Z",
+                        "message": "ReplicaSet \"fake-shop-57db54899c\" has successfully progressed.",
+                        "reason": "NewReplicaSetAvailable",
+                        "status": "True",
+                        "type": "Progressing"
+                    }
+                ],
+                "observedGeneration": 1,
+                "readyReplicas": 1,
+                "replicas": 1,
+                "updatedReplicas": 1
+            }
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
