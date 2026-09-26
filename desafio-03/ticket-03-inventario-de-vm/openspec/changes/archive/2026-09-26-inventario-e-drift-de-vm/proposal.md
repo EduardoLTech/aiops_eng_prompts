@@ -40,7 +40,7 @@ Nenhuma — não há specs anteriores neste projeto.
 
 ## Impact
 
-- **Código novo:** pacote Python em `ticket-03-inventario-de-vms/` (ferramenta, testes,
+- **Código novo:** pacote Python em `ticket-03-inventario-de-vm/` (ferramenta, testes,
   `baseline.yaml`, `pyproject.toml`).
 - **Dependências novas:** paramiko (SSH) e PyYAML (baseline); pytest para testes.
 - **Laboratório:** scripts `gcloud` que criam, preparam e destroem uma VM Ubuntu no GCP. Criar

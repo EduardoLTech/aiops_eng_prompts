@@ -21,7 +21,10 @@ ticket-01-padrao-de-manifests/
 └── execucoes/
     ├── 01-escrita-fake-shop/         # modo escrever, sessão limpa (versão anterior da skill)
     ├── 02-conferencia-nyx/           # modo conferir, sessão limpa (versão anterior da skill)
-    └── 03-escrita-encontros-tech/    # teste de generalização, skill corrigida
+    ├── 03-escrita-encontros-tech/    # teste de generalização, skill corrigida
+    ├── 04-escrita-fake-shop-stg/     # fake-shop com banco, permissões alinhadas, 0 negações
+    ├── 05-conferencia-nyx-skill-atual/     # modo conferir com a skill atual, 0 negações
+    └── 06-conferencia-nyx-so-frontmatter/  # permissão só pelo frontmatter
 ```
 
 ## Origem
@@ -335,6 +338,6 @@ Bash(python ${CLAUDE_SKILL_DIR}/scripts/inspecionar_imagem.py*)`
 - `registry.metacortex.io` não existe fora do enunciado. Para subir os manifests num
   cluster local (Ticket 04), a imagem precisa de um espelho local ou de uma
   sobrescrita só de laboratório, registrada como desvio da 3.7.
-- Os manifests de `orion-prod` (execução 01) não trazem banco. Para o par aplicação +
-  banco do Ticket 04, use a execução 03 (encontros-tech em `helio-stg`) ou gere o
-  fake-shop de novo em `stg` com a skill corrigida.
+- Os manifests de `orion-prod` (execução 01) não trazem banco. O par aplicação + banco
+  existe na execução 03 (encontros-tech em `helio-stg`) e na execução 04 (fake-shop em
+  `orion-stg`), que o Ticket 04 usou.
